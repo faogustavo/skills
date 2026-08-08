@@ -15,7 +15,7 @@ Use these terms exactly: don't substitute "component," "service," "API," or "bou
 
 **Interface**: everything a caller must know to use the module correctly: the type signature, but also invariants, ordering constraints, error modes, required configuration, and performance characteristics. _Avoid_: API, signature (too narrow, they refer only to the type-level surface).
 
-**Implementation**: what's inside a module, its body of code. Distinct from **Adapter**: a thing can be a small adapter with a large implementation (a Postgres repo) or a large adapter with a small implementation (an in-memory fake). Reach for "adapter" when the seam is the topic; "implementation" otherwise.
+**Implementation**: what's inside a module, its body of code. Distinct from **Adapter**: a thing can be a small adapter with a large implementation (a SQLDelight-backed repo) or a large adapter with a small implementation (an in-memory fake). Reach for "adapter" when the seam is the topic; "implementation" otherwise.
 
 **Depth**: leverage at the interface. The amount of behaviour a caller (or test) can exercise per unit of interface they have to learn. A module is **deep** when a large amount of behaviour sits behind a small interface, **shallow** when the interface is nearly as complex as the implementation.
 
@@ -70,25 +70,25 @@ Good interfaces make testing natural:
 
 1. **Accept dependencies, don't create them.**
 
-   ```typescript
+   ```kotlin
    // Testable
-   function processOrder(order, paymentGateway) {}
+   fun processOrder(order: Order, payments: PaymentGateway): OrderResult
 
    // Hard to test
-   function processOrder(order) {
-     const gateway = new StripeGateway();
+   fun processOrder(order: Order): OrderResult {
+       val payments = StripePaymentGateway(BuildKonfig.STRIPE_KEY)
    }
    ```
 
 2. **Return results, don't produce side effects.**
 
-   ```typescript
+   ```kotlin
    // Testable
-   function calculateDiscount(cart): Discount {}
+   fun discountFor(cart: Cart): Discount
 
-   // Hard to test
-   function applyDiscount(cart): void {
-     cart.total -= discount;
+   // Hard to test: mutates the cart in place
+   fun applyDiscount(cart: Cart) {
+       cart.total -= discount
    }
    ```
 
@@ -105,7 +105,7 @@ Good interfaces make testing natural:
 ## Rejected framings
 
 - **Depth as ratio of implementation-lines to interface-lines** (Ousterhout): rewards padding the implementation. We use depth-as-leverage instead.
-- **"Interface" as the TypeScript `interface` keyword or a class's public methods**: too narrow: interface here includes every fact a caller must know.
+- **"Interface" as Kotlin's `interface` keyword, Swift's `protocol`, or a class's public methods**: too narrow: interface here includes every fact a caller must know.
 - **"Boundary"**: overloaded with DDD's bounded context. Say **seam** or **interface**.
 
 ## Going deeper

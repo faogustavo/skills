@@ -4,14 +4,14 @@
 
 **Integration-style**: Test through real interfaces, not mocks of internal parts.
 
-```typescript
+```kotlin
 // GOOD: Tests observable behavior
-test("user can checkout with valid cart", async () => {
-  const cart = createCart();
-  cart.add(product);
-  const result = await checkout(cart, paymentMethod);
-  expect(result.status).toBe("confirmed");
-});
+@Test
+fun `user can checkout with valid cart`() = runTest {
+    val cart = createCart().add(product)
+    val result = checkout(cart, paymentMethod)
+    assertEquals(OrderStatus.Confirmed, result.status)
+}
 ```
 
 Characteristics:
@@ -26,13 +26,14 @@ Characteristics:
 
 **Implementation-detail tests**: Coupled to internal structure.
 
-```typescript
+```kotlin
 // BAD: Tests implementation details
-test("checkout calls paymentService.process", async () => {
-  const mockPayment = jest.mock(paymentService);
-  await checkout(cart, payment);
-  expect(mockPayment.process).toHaveBeenCalledWith(cart.total);
-});
+@Test
+fun `checkout calls paymentGateway charge`() = runTest {
+    val payments = mockk<PaymentGateway>(relaxed = true)
+    checkout(cart, payments)
+    coVerify { payments.charge(cart.total) }
+}
 ```
 
 Red flags:
@@ -44,34 +45,37 @@ Red flags:
 - Test name describes HOW not WHAT
 - Verifying through external means instead of interface
 
-```typescript
+```kotlin
 // BAD: Bypasses interface to verify
-test("createUser saves to database", async () => {
-  await createUser({ name: "Alice" });
-  const row = await db.query("SELECT * FROM users WHERE name = ?", ["Alice"]);
-  expect(row).toBeDefined();
-});
+@Test
+fun `createUser writes a row`() = runTest {
+    repository.createUser(name = "Alice")
+    val rows = database.userQueries.selectByName("Alice").executeAsList()
+    assertTrue(rows.isNotEmpty())
+}
 
 // GOOD: Verifies through interface
-test("createUser makes user retrievable", async () => {
-  const user = await createUser({ name: "Alice" });
-  const retrieved = await getUser(user.id);
-  expect(retrieved.name).toBe("Alice");
-});
+@Test
+fun `createUser makes user retrievable`() = runTest {
+    val user = repository.createUser(name = "Alice")
+    assertEquals("Alice", repository.getUser(user.id).name)
+}
 ```
 
 **Tautological tests**: Expected value restates the implementation, so the test passes by construction.
 
-```typescript
+```kotlin
 // BAD: Expected value is recomputed the way the code computes it
-test("calculateTotal sums line items", () => {
-  const items = [{ price: 10 }, { price: 5 }];
-  const expected = items.reduce((sum, i) => sum + i.price, 0);
-  expect(calculateTotal(items)).toBe(expected);
-});
+@Test
+fun `calculateTotal sums line items`() {
+    val items = listOf(LineItem(price = 10), LineItem(price = 5))
+    val expected = items.sumOf { it.price }
+    assertEquals(expected, calculateTotal(items))
+}
 
 // GOOD: Expected value is an independent, known literal
-test("calculateTotal sums line items", () => {
-  expect(calculateTotal([{ price: 10 }, { price: 5 }])).toBe(15);
-});
+@Test
+fun `calculateTotal sums line items`() {
+    assertEquals(15, calculateTotal(listOf(LineItem(price = 10), LineItem(price = 5))))
+}
 ```

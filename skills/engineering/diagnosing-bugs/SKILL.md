@@ -23,16 +23,17 @@ Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give
 
 ### Ways to construct one, in roughly this order
 
-1. **Failing test** at whatever seam reaches the bug: unit, integration, e2e.
-2. **Curl / HTTP script** against a running dev server.
+1. **Failing test** at whatever seam reaches the bug, cheapest first: `:shared:jvmTest` for `commonMain` logic (fastest by far), `iosSimulatorArm64Test` when the bug may be Kotlin/Native-specific, `connectedAndroidTest` / `xcodebuild test` when it's platform code.
+2. **Curl / HTTP script** against a running dev server, or a Ktor `MockEngine` / OkHttp `MockWebServer` serving the exact response that triggers it.
 3. **CLI invocation** with a fixture input, diffing stdout against a known-good snapshot.
-4. **Headless browser script** (Playwright / Puppeteer) that drives the UI and asserts on DOM/console/network.
-5. **Replay a captured trace.** Save a real network request / payload / event log to disk; replay it through the code path in isolation.
-6. **Throwaway harness.** Spin up a minimal subset of the system (one service, mocked deps) that exercises the bug code path with a single function call.
-7. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.
-8. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
-9. **Differential loop.** Run the same input through old-version vs new-version (or two configs) and diff outputs.
-10. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
+4. **UI automation on an emulator or simulator** that drives the app and asserts on what's on screen: a Maestro flow (one YAML file, both platforms, fastest to write), a Compose UI / Espresso test via `./gradlew connectedAndroidTest`, or XCUITest via `xcodebuild test -destination 'platform=iOS Simulator,name=iPhone 16'`.
+5. **Device harness.** Boot a known device state and read the signal off it. Clear and capture logs (`adb logcat -c` … `adb logcat -d -s <TAG>`; `xcrun simctl spawn booted log stream --predicate …`). Jump straight to the broken screen with a deep link (`adb shell am start -a android.intent.action.VIEW -d "app://…"`, `xcrun simctl openurl booted "app://…"`) instead of tapping through. Pin a clean start with `adb shell pm clear <pkg>` or `xcrun simctl uninstall booted <bundle-id>`.
+6. **Replay a captured trace.** Save a real network request / payload / event log to disk; replay it through the code path in isolation, or serve it from `MockWebServer` / a Ktor `MockEngine`.
+7. **Throwaway harness.** Spin up a minimal subset of the system (one service, mocked deps) that exercises the bug code path with a single function call.
+8. **Property / fuzz loop.** If the bug is "sometimes wrong output", run 1000 random inputs and look for the failure mode.
+9. **Bisection harness.** If the bug appeared between two known states (commit, dataset, version), automate "boot at state X, check, repeat" so you can `git bisect run` it.
+10. **Differential loop.** Run the same input through old-version vs new-version, two configs, **or the same shared code on two KMP targets.** A bug that reproduces on `jvmTest` but not `iosSimulatorArm64Test` (or the reverse) localises instantly to platform code, the Native memory model, or a serialization/date-time difference.
+11. **HITL bash script.** Last resort. If a human must click, drive _them_ with `scripts/hitl-loop.template.sh` so the loop is still structured. Captured output feeds back to you.
 
 Build the right feedback loop, and the bug is 90% fixed.
 
@@ -43,6 +44,7 @@ Treat the loop as a product. Once you have _a_ loop, **tighten** it:
 - Can I make it faster? (Cache setup, skip unrelated init, narrow the test scope.)
 - Can I make the signal sharper? (Assert on the specific symptom, not "didn't crash".)
 - Can I make it more deterministic? (Pin time, seed RNG, isolate filesystem, freeze network.)
+- **Climb down the ladder.** `jvmTest` beats `connectedAndroidTest` beats a Maestro flow, each roughly 10× the last. Move the assertion to the deepest seam that still reproduces, and keep one emulator warm rather than booting per run.
 
 A 30-second flaky loop is barely better than no loop; a 2-second deterministic one is tight, a debugging superpower.
 
@@ -103,13 +105,13 @@ Each probe must map to a specific prediction from Phase 3. **Change one variable
 
 Tool preference:
 
-1. **Debugger / REPL inspection** if the env supports it. One breakpoint beats ten logs.
+1. **Debugger inspection** if the env supports it (the IDE debugger attached to the emulator, `lldb` through Xcode). One breakpoint beats ten logs.
 2. **Targeted logs** at the boundaries that distinguish hypotheses.
 3. Never "log everything and grep".
 
 **Tag every debug log** with a unique prefix, e.g. `[DEBUG-a4f2]`. Cleanup at the end becomes a single grep. Untagged logs survive; tagged logs die.
 
-**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
+**Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (a timing harness, `measureTime {}` / `TimeSource.Monotonic`, the Android Studio Profiler or Perfetto, Instruments' Time Profiler, a SQL query plan), then bisect. Measure first, fix second.
 
 ## Phase 5: Fix + regression test
 

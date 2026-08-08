@@ -21,7 +21,7 @@ The issue may sit in `ready-for-agent` for days or weeks. The codebase will chan
 Describe **what** the system should do, not **how** to implement it. The agent will explore the codebase fresh and make its own implementation decisions.
 
 - **Good:** "The `SkillConfig` type should accept an optional `schedule` field of type `CronExpression`"
-- **Bad:** "Open src/types/skill.ts and add a schedule field on line 42"
+- **Bad:** "Open shared/src/commonMain/kotlin/config/SkillConfig.kt and add a schedule field on line 42"
 - **Good:** "When a user runs `/triage` with no arguments, they should see a summary of issues needing attention"
 - **Bad:** "Add a switch statement in the main handler function"
 
@@ -56,6 +56,7 @@ Be specific about edge cases and error conditions.
 - `TypeName`: what needs to change and why
 - `functionName()` return type: what it currently returns vs what it should return
 - Config shape: any new configuration options needed
+- Platform surface: whether this needs an `expect`/`actual` pair, and what each platform must supply
 
 **Acceptance criteria:**
 - [ ] Specific, testable criterion 1
@@ -87,7 +88,7 @@ Truncation should break at the last word boundary before 1024 characters
 and append "..." to indicate truncation.
 
 **Key interfaces:**
-- The `SkillMetadata` type's `description` field: no type change needed,
+- The `SkillMetadata` data class's `description` property: no type change needed,
   but the validation/processing logic that populates it needs to respect
   word boundaries
 - Any function that reads SKILL.md frontmatter and extracts the description
@@ -194,8 +195,8 @@ The triage thing is broken. Look at the main file and fix it.
 The function around line 150 has the issue.
 
 **Files to change:**
-- src/triage/handler.ts (line 150)
-- src/types.ts (line 42)
+- shared/src/commonMain/kotlin/triage/TriageHandler.kt (line 150)
+- shared/src/commonMain/kotlin/triage/Models.kt (line 42)
 ```
 
 This is bad because:

@@ -31,11 +31,11 @@ capture() {
 
 # --- edit below ---------------------------------------------------------
 
-step "Open the app at http://localhost:3000 and sign in."
+step "Install and launch the debug build on your device (./gradlew installDebug, or Run in Xcode) and sign in."
 
-capture ERRORED "Click the 'Export' button. Did it throw an error? (y/n)"
+capture ERRORED "Tap 'Export' on the account screen. Did it crash or show an error? (y/n)"
 
-capture ERROR_MSG "Paste the error message (or 'none'):"
+capture ERROR_MSG "Paste the error text, or the top of the stack trace from Logcat / the Xcode console (or 'none'):"
 
 # --- edit above ---------------------------------------------------------
 
