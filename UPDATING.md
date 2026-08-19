@@ -150,6 +150,33 @@ claude plugin validate . --strict
 removed. `link-skills.sh` re-points `~/.claude/skills` and `~/.agents/skills` at the
 current tree; run it after any add, remove, or rename.
 
+### 6. Every SKILL.md frontmatter still parses as YAML
+
+`claude plugin validate` does **not** catch this, and a skill whose frontmatter fails to
+parse is silently skipped by installers rather than reported as broken.
+
+```
+python3 - <<'PY'
+import re, os
+bad = []
+for root, _, files in os.walk('skills'):
+    for f in files:
+        if f != 'SKILL.md': continue
+        fp = os.path.join(root, f)
+        m = re.match(r'^---\n(.*?)\n---\n', open(fp).read(), re.S)
+        if not m:
+            bad.append((fp, 'no frontmatter')); continue
+        for line in m.group(1).split('\n'):
+            mm = re.match(r'^(\w[\w-]*): (?!["\'|>])(.*)$', line)
+            if mm and ': ' in mm.group(2):
+                bad.append((fp, f'unquoted "{mm.group(1)}" contains ": "'))
+for fp, e in sorted(bad): print(f'{fp}\n    {e}')
+print(f'--- {len(bad)} broken' if bad else '--- all frontmatter parses')
+PY
+```
+
+See [Local fixes we carry](#local-fixes-we-carry) for why this recurs.
+
 ## Verify the sync
 
 The checklist above catches what a sync *added*. This catches what it silently *lost*,
@@ -227,6 +254,39 @@ resurrects them:
 
 All four lived in non-promoted buckets, so none appear in `plugin.json`'s `skills` array
 and no docs page had to go with them. Only the bucket `README.md` entries needed removing.
+
+## Local fixes we carry
+
+Divergences from upstream that are bug fixes rather than adaptations. Unlike the KMP
+work, we would rather **not** carry these: each one should be sent upstream, and dropped
+from here once upstream takes it.
+
+### Quoted `description:` values in frontmatter
+
+Upstream's em-dash removal (PR #905) rewrote ` — ` as `: ` inside unquoted YAML
+`description:` values. That makes the value an invalid nested mapping, and a strict YAML
+parser rejects the whole file. `js-yaml`, which `skills.sh` uses, reports:
+
+```
+YAML parse error: Nested mappings are not allowed in compact mappings
+```
+
+The installer then **skips the skill silently** rather than failing loudly, so the skill
+simply never installs. Six skills were affected: `code-review`, `setup-matt-pocock-skills`,
+`to-spec`, `wait-what`, `writing-fragments`, `writing-shape`.
+
+The fix is to double-quote the value, preserving upstream's exact wording:
+
+```yaml
+description: "Stop. That last message did not land: re-pitch it."
+```
+
+Escape any inner `"` as `\"` (only `code-review` needs this). Keep the wording identical
+to upstream so the only diff is the quoting; that keeps the conflict to one line.
+
+**This regresses on every sync** until upstream fixes it, because upstream keeps shipping
+the unquoted form. Step 6 of the checklist catches it. Note that `claude plugin validate
+--strict` passes on the broken files, so it is not a substitute for that step.
 
 ## Deliberately not adapted
 
