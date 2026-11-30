@@ -95,12 +95,12 @@ sequenceDiagram
 For a component change:
 
 ```diff
- <SessionPage>
+ SessionPage
    useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
+   SessionToolbar
++    RunSkillButton
+   SessionTimeline
++    SkillResultCard
 ```
 
 For a file-layout change:
@@ -108,12 +108,12 @@ For a file-layout change:
 ```diff
  src/
  ├── commands/
-+│   └── show-me.ts       # expands the slash command
++│   └── ShowMe.kt        # expands the slash command
  ├── sessions/
--└── transport.ts
+-└── Transport.kt
 +└── transport/
-+    ├── client.ts
-+    └── stream.ts
++    ├── Client.kt
++    └── Stream.kt
 ```
 
 For a call-tree or call-stack change:
@@ -142,16 +142,16 @@ For a state or control-flow change:
 
 - Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
 
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1);
-  return `use the ${skillName} skill`;
+```kotlin
+fun expandSkill(command: String): String {
+    val skillName = command.drop(1)
+    return "use the $skillName skill"
 }
 ```
 
 #### Guidance
 
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+Place each visual next to the short text it supports. Keep only the calls, files, parameters, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
 
 You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
 
@@ -167,4 +167,4 @@ Execution-based evidence is A-tier. Test results, console output. Show the exact
 
 Describe whether it's a one-way or two-way door. You can walk back through two-way doors, but not one-way doors. A PR that is cheap to roll back is lower risk. Changes that involve destructive actions or hard-to-reverse decisions are one-way doors.
 
-The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout shift, breakages for consumers, mobile responsiveness, etc.
+The blast radius is the potential impact or scope of the changes introduced by this PR. Consider all possibilities. Examples are layout breaks on small screens or large font scales, breakages for consumers, behaviour that diverges between Android and iOS, etc.
