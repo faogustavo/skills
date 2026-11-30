@@ -147,7 +147,8 @@ claude plugin validate . --strict
 ```
 
 `validate` catches a `plugin.json` `skills` entry pointing at a folder a deletion
-removed. `link-skills.sh` re-points `~/.claude/skills` and `~/.agents/skills` at the
+removed. It currently fails `--strict` on one warning, "CLAUDE.md at the plugin root is
+not loaded as project context", which upstream carries too; any other warning is new. `link-skills.sh` re-points `~/.claude/skills` and `~/.agents/skills` at the
 current tree; run it after any add, remove, or rename.
 
 ### 6. Every SKILL.md frontmatter still parses as YAML
@@ -175,7 +176,9 @@ print(f'--- {len(bad)} broken' if bad else '--- all frontmatter parses')
 PY
 ```
 
-See [Local fixes we carry](#local-fixes-we-carry) for why this recurs.
+Upstream now runs the same check in CI (`3720905`), so this should come back clean. It
+stays as a cheap guard on our own adaptation commits; see
+[Local fixes we carry](#local-fixes-we-carry) for the history.
 
 ## Verify the sync
 
@@ -261,32 +264,13 @@ Divergences from upstream that are bug fixes rather than adaptations. Unlike the
 work, we would rather **not** carry these: each one should be sent upstream, and dropped
 from here once upstream takes it.
 
-### Quoted `description:` values in frontmatter
+None at the moment.
 
-Upstream's em-dash removal (PR #905) rewrote ` — ` as `: ` inside unquoted YAML
-`description:` values. That makes the value an invalid nested mapping, and a strict YAML
-parser rejects the whole file. `js-yaml`, which `skills.sh` uses, reports:
-
-```
-YAML parse error: Nested mappings are not allowed in compact mappings
-```
-
-The installer then **skips the skill silently** rather than failing loudly, so the skill
-simply never installs. Six skills were affected: `code-review`, `setup-matt-pocock-skills`,
-`to-spec`, `wait-what`, `writing-fragments`, `writing-shape`.
-
-The fix is to double-quote the value, preserving upstream's exact wording:
-
-```yaml
-description: "Stop. That last message did not land: re-pitch it."
-```
-
-Escape any inner `"` as `\"` (only `code-review` needs this). Keep the wording identical
-to upstream so the only diff is the quoting; that keeps the conflict to one line.
-
-**This regresses on every sync** until upstream fixes it, because upstream keeps shipping
-the unquoted form. Step 6 of the checklist catches it. Note that `claude plugin validate
---strict` passes on the broken files, so it is not a substitute for that step.
+Previously carried and dropped once upstream took it: double-quoted `description:`
+values. Upstream's em-dash removal (PR #905) had rewritten ` — ` as `: ` inside unquoted
+YAML values, which strict parsers such as `js-yaml` reject, so installers silently
+skipped six skills. Upstream quoted them (`9201b96`) and added a CI frontmatter check
+(`3720905`), so the fork no longer diverges here.
 
 ## Deliberately not adapted
 
