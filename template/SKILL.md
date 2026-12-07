@@ -18,6 +18,8 @@ To port or adapt a skill from another repo:
 
 To load another skill, write ``Load the `<name>` skill.``. Then add its name to `metadata.requires` if this skill fails without it. Add it to `metadata.uses` if it only makes the result better. Read `docs/adr/0001-short-composable-skills.md` for the full rules.
 
+Do not name a stack in a core skill. For a companion, start the description with ``Extends `<parent>` with ...``. Read `docs/adr/0003-generic-skills-and-companions.md` for the full rules.
+
 Write in plain English. Read `skills/productivity/write-skill/references/plain-english.md` and `docs/GLOSSARY.md`.
 
 ## When to use

@@ -20,6 +20,11 @@ const MAX_LINES = 500;
 // ADR 0001: skills load each other with this exact phrase, and declare every
 // such reference in metadata.requires (hard) or metadata.uses (soft).
 const REF_RE = /Load the `([a-z0-9-]+)` skill/g;
+// ADR 0003: a companion's description starts with this marker, and a skill
+// with companions loads them with the exact hook sentence.
+const EXTENDS_RE = /Extends `([a-z0-9-]+)`/g;
+const EXTENDS_START_RE = /^Extends `[a-z0-9-]+` with /;
+const HOOK_RE = /Load each skill in your skill list that extends `([a-z0-9-]+)` and matches the stack of the project\./g;
 const WRITE = process.argv.includes("--write");
 
 const failures = [];
@@ -79,7 +84,20 @@ function checkSkill(skillDir, { inProgress = false } = {}) {
   const list = (v) => (typeof v === "string" ? v.split(/\s+/).filter(Boolean) : []);
   const requires = list(metadata?.requires);
   const uses = list(metadata?.uses);
-  const refs = new Set([...text.slice(match[0].length).matchAll(REF_RE)].map((m) => m[1]));
+  const body = text.slice(match[0].length);
+  const refs = new Set([...body.matchAll(REF_RE)].map((m) => m[1]));
+
+  // ADR 0003: one parent, marker first, and a hook only for the skill itself.
+  let parent;
+  const marks = typeof description === "string" ? [...description.matchAll(EXTENDS_RE)].map((m) => m[1]) : [];
+  if (marks.length > 1) fail(where, `\`description\` extends ${marks.map((m) => `\`${m}\``).join(", ")}, but a skill extends one parent only`);
+  else if (marks.length === 1 && !EXTENDS_START_RE.test(description)) {
+    fail(where, `\`description\` must start with "Extends \`${marks[0]}\` with ..."`);
+  } else if (marks.length === 1) parent = marks[0];
+  // Join wrapped lines, so a hook sentence that spans two lines still matches.
+  const hooks = [...body.replace(/\s+/g, " ").matchAll(HOOK_RE)].map((m) => m[1]);
+  for (const h of hooks) if (h !== name) fail(where, `hook sentence names \`${h}\`, but it must name this skill, \`${name}\``);
+  const hook = hooks.includes(name);
 
   const internal = metadata?.internal === "true";
   if (inProgress && !internal) fail(where, "skills in in-progress/ need `metadata.internal: \"true\"`");
@@ -103,7 +121,7 @@ function checkSkill(skillDir, { inProgress = false } = {}) {
   const lines = text.split("\n").length;
   if (lines > MAX_LINES) warnings.push(`${where}: ${lines} lines (spec recommends under ${MAX_LINES}; move detail into references/)`);
 
-  return { name, where, requires, uses, refs };
+  return { name, where, requires, uses, refs, parent, hook };
 }
 
 function* skillDirs(dir) {
@@ -155,6 +173,42 @@ for (const [key, s] of skills) {
   }
   for (const r of s.refs) {
     if (!declared.includes(r)) fail(s.where, `body loads \`${r}\` but it is not in metadata.requires or metadata.uses`);
+  }
+}
+
+// 2b. Companions (ADR 0003).
+const children = new Map(); // parent -> [companion names]
+for (const [key, s] of skills) {
+  if (!s.parent) continue;
+  if (!s.requires.includes(s.parent)) fail(s.where, `extends \`${s.parent}\`, but \`${s.parent}\` is not in metadata.requires`);
+  const ps = skills.get(s.parent);
+  if (ps && s.bucket !== IN_PROGRESS && ps.bucket !== IN_PROGRESS && ps.bucket !== s.bucket) {
+    fail(s.where, `is in ${s.bucket}/ but its parent \`${s.parent}\` is in ${ps.bucket}/ (a promoted companion goes in the bucket of its parent)`);
+  }
+  if (!children.has(s.parent)) children.set(s.parent, []);
+  children.get(s.parent).push(key);
+}
+for (const [p, kids] of children) {
+  const s = skills.get(p);
+  if (s && !s.hook) {
+    fail(s.where, `has companions (${kids.sort().map((k) => `\`${k}\``).join(", ")}) but no hook sentence: "Load each skill in your skill list that extends \`${p}\` and matches the stack of the project."`);
+  }
+}
+const cycles = new Set();
+for (const start of skills.keys()) {
+  const path = [start];
+  for (let p = skills.get(start).parent; p && skills.has(p); p = skills.get(p).parent) {
+    const i = path.indexOf(p);
+    if (i >= 0) {
+      const loop = path.slice(i);
+      const id = [...loop].sort().join(" ");
+      if (!cycles.has(id)) {
+        cycles.add(id);
+        fail(skills.get(p).where, `extends cycle: ${[...loop, p].join(" -> ")}`);
+      }
+      break;
+    }
+    path.push(p);
   }
 }
 

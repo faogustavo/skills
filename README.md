@@ -9,6 +9,8 @@ My personal agent skills for day-to-day development. Each skill follows the open
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 | productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
 
+Each skill works in all languages and frameworks, unless it names its stack. A companion skill adds material for one stack, such as Kotlin or web security, to a generic skill (see [ADR 0003](./docs/adr/0003-generic-skills-and-companions.md)).
+
 `in-progress/` holds in-progress skills (drafts). Install routes do not offer them until they are promoted.
 
 ## Cross-dependencies

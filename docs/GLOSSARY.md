@@ -12,11 +12,19 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Checker**: `scripts/check-skills.mjs`, which `npm run check` runs. Not: validator.
 
+**Companion**: a skill that extends one parent skill with material for one stack. Its description starts with ``Extends `<parent>` with ...``. See ADR 0003. Not: add-on, plugin skill.
+
+**Core skill**: a skill that names no stack. It can have companions. Not: base skill.
+
 **Description**: the `description` value in the frontmatter. Before an agent loads a skill, it sees only the name and the description.
+
+**Extends**: the relation between a companion and its parent. The companion requires the parent, and the parent loads the companion with the hook sentence of ADR 0003. Not: inherits, overrides.
 
 **Frontmatter**: the YAML block between the first two `---` lines of `SKILL.md`.
 
 **Hard dependency**: a skill that another skill needs to work. The skill lists it in `metadata.requires`.
+
+**Hook sentence**: the exact sentence ``Load each skill in your skill list that extends `<name>` and matches the stack of the project.``. A skill that has companions contains it. See ADR 0003.
 
 **In-progress skill**: a draft skill in `skills/in-progress/`. It sets `metadata.internal: "true"`, so install routes do not offer it. Not: draft skill, except as a short explanation.
 
@@ -33,5 +41,9 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 **Skill**: a folder with a `SKILL.md` file and optional `references/`, `scripts/`, and `assets/` folders, as the Agent Skills specification defines.
 
 **Soft dependency**: a skill that makes another skill better but is not necessary. The skill lists it in `metadata.uses`. The README dependency table shows it in the **Optional** column.
+
+**Stack**: a language, a framework, a platform, a standard, or a vendor and its tools. Examples: Kotlin, Ktor, mobile, OWASP, GitHub. Not: tech stack, ecosystem.
+
+**Stack skill**: a skill for a job that has no generic part. It names its stack in its description and in `compatibility`. It is not a companion.
 
 **Trigger**: a phrase or situation in a description that makes an agent load the skill.

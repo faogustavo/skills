@@ -54,6 +54,7 @@ Done when the description names the job and each trigger from step 1.
 ## 4. Write the body
 
 - Give the skill one job. Use other skills for the rest.
+- Keep material for one language, framework, platform, standard, or vendor out of a general skill. Put it in a separate skill that extends the general skill.
 - To use another skill, write ``Load the `<name>` skill.``. Declare it in `metadata`:
   - `requires`: the skill fails without it.
   - `uses`: the skill only becomes better with it. Add "if available" to the load sentence.

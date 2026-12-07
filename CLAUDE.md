@@ -54,6 +54,24 @@ To allow another extra key:
   - `uses`: the skill is better with it but works without it. In the body, add "if available" to the load sentence.
 - A promoted skill depends only on promoted skills.
 
+## Generic skills and companions
+
+[ADR 0003](./docs/adr/0003-generic-skills-and-companions.md) gives the full decision. The short rules:
+
+- A stack is a language, a framework, a platform, a standard, or a vendor and its tools.
+- A core skill names no stack. It assumes only git, a shell, and the project's own commands to test, build, and lint.
+- In a core skill, write examples in prose or in pseudocode. Put real code in a companion.
+- Put material for one stack in a companion. A companion obeys these rules:
+  - Its description starts with ``Extends `<parent>` with ...``.
+  - It lists the parent in `metadata.requires`.
+  - Its body says ``Load the `<parent>` skill.``.
+  - It does not repeat the parent.
+  - It has one parent. The parent can be a companion. The chain has no cycles.
+  - When it is promoted, it goes in the same bucket as its parent.
+- Each skill that has a companion contains this exact sentence: ``Load each skill in your skill list that extends `<name>` and matches the stack of the project.``. Replace `<name>` with the name of the skill. The checker ignores this sentence when it compares load sentences and declarations.
+- A job with no generic part can have a stack skill. State the stack in the description and in `compatibility`.
+- When you port a skill, drop its stack material. Keep it in a companion only when the user asks.
+
 ## Skill content
 
 - Keep `SKILL.md` under 500 lines. Move long material to `references/<topic>.md`, one level deep.
