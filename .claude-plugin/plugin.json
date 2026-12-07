@@ -10,5 +10,5 @@
   "repository": "https://github.com/faogustavo/skills",
   "license": "MIT",
   "keywords": ["skills", "agent-skills", "engineering", "productivity"],
-  "skills": ["./skills/productivity/grill"]
+  "skills": ["./skills/productivity/grill", "./skills/productivity/write-skill"]
 }

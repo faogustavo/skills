@@ -7,6 +7,7 @@ My personal agent skills for day-to-day development. Each skill follows the open
 | Bucket | Skill | What it does |
 | ------ | ----- | ------------ |
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
+| productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
 
 `in-progress/` holds drafts. They are hidden from installers until they are promoted.
 
@@ -19,7 +20,9 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 ```
 
 <!-- deps:start -->
-No cross-dependencies yet.
+| Skill | Requires (install these too) | Optional |
+| ----- | ---------------------------- | -------- |
+| `write-skill` | `grill` | none |
 <!-- deps:end -->
 
 ## Install
