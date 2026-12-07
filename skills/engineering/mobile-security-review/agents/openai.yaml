@@ -1,0 +1,3 @@
+interface:
+  display_name: "Mobile security review"
+  short_description: "Add OWASP MASVS mobile app checks to a code review"

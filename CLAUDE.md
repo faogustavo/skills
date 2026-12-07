@@ -15,7 +15,7 @@ A skill is at `skills/<bucket>/<name>/SKILL.md`. Each name is unique across all 
 ## Add a skill
 
 1. Copy `template/` to `skills/in-progress/<name>/`.
-2. Set `name` to the folder name.
+2. Set `name` to the folder name. If an agent has a built-in command with the same name, add a verb prefix. Examples: `do-code-review`, `to-spec`.
 3. Write the `description`: what the skill does, then "Use when ..." with concrete triggers.
 4. Run `npm run check`.
 
@@ -60,6 +60,7 @@ To allow another extra key:
 
 - A stack is a language, a framework, a platform, a standard, or a vendor and its tools.
 - A core skill names no stack. It assumes only git, a shell, and the project's own commands to test, build, and lint.
+- Exception: a core skill can use an open data service that covers all stacks, such as OSV. The skill must work without it and send it no private data.
 - In a core skill, write examples in prose or in pseudocode. Put real code in a companion.
 - Put material for one stack in a companion. A companion obeys these rules:
   - Its description starts with ``Extends `<parent>` with ...``.

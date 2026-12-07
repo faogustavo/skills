@@ -6,6 +6,8 @@ My personal agent skills for day-to-day development. Each skill follows the open
 
 | Bucket | Skill | What it does |
 | ------ | ----- | ------------ |
+| engineering | [`do-code-review`](./skills/engineering/do-code-review) | Reviews a code change for correctness, spec fit, readability, architecture, security, and performance, then gives a verdict. |
+| engineering | [`mobile-security-review`](./skills/engineering/mobile-security-review) | Companion of `do-code-review`. Adds Android and iOS security checks based on OWASP MASVS. |
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 | productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
 
@@ -24,6 +26,7 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 <!-- deps:start -->
 | Skill | Requires (install these too) | Optional |
 | ----- | ---------------------------- | -------- |
+| `mobile-security-review` | `do-code-review` | none |
 | `write-skill` | `grill` | none |
 <!-- deps:end -->
 

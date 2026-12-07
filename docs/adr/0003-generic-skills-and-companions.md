@@ -16,6 +16,16 @@ The skills in this repo must work in many languages, frameworks, and platforms. 
 
 A core skill names no stack. It assumes only the baseline. Its examples are prose or short pseudocode that is not a real language. Real code goes in companions.
 
+### Exception: open data services for all stacks
+
+A core skill can use an open data service that covers all stacks, such as the [OSV](https://osv.dev) vulnerability database. The service must obey these conditions:
+
+- It is free and open, and it covers the ecosystems of most stacks.
+- The skill works without it. When the service cannot answer, the skill reports "not checked".
+- The skill sends no private data to it, such as the names of internal packages.
+
+The vendor rule prevents lock-in: a core that needs GitHub fails for GitLab users. A service with these conditions fails for nobody. `do-code-review` uses OSV under this exception.
+
 ## Companions
 
 A companion obeys these rules:
@@ -70,4 +80,5 @@ The checker cannot tell whether a core skill is generic. The author and the revi
 - **Vendors out of scope.** Dropped: a core that needs GitHub fails for GitLab users. That is the same problem as a core that needs one language.
 - **A core skill as the parent of each stack skill.** Dropped: a thin, artificial core adds one more load and gives nothing.
 - **Flat companions only.** Dropped: stacks have layers. Without chains, a framework companion must load the language companion in a second way.
+- **OSV only in a companion, or only in `mobile-security-review`.** Dropped: OSV works for each stack, so each review must get the check. A companion for OSV also fits the hook badly, because it matches each project.
 - **The rules now, the checker later.** Dropped: the user wanted the rules enforced from the first companion.
