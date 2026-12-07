@@ -2,6 +2,8 @@
 
 This repo publishes agent skills, which `npx skills` and the Claude Code, Codex and Copilot plugin routes install. `AGENTS.md` is a symlink to this file. Edit this one.
 
+Decisions behind these rules live in `docs/adr/`. Read the relevant ADR before a structural change, and record new decisions there.
+
 ## Buckets
 
 - `skills/engineering/`: promoted coding and engineering skills.
@@ -22,7 +24,7 @@ A skill lives at `skills/<bucket>/<name>/SKILL.md`. Names are unique across buck
 2. Delete `internal: "true"` from `metadata`.
 3. Add `./skills/<bucket>/<name>` to `skills` in `.claude-plugin/plugin.json`.
 4. Add a row to the Skills table in `README.md`.
-5. Run `npm run check`.
+5. Run `npm run check -- --write` to refresh the README cross-dependency table, then `npm run check`.
 
 ## Frontmatter
 
@@ -32,6 +34,15 @@ Only portable keys, which `scripts/check-skills.mjs` enforces:
 - Allowlisted: `disable-model-invocation`. Set it to `true` only together with `agents/openai.yaml` containing `policy.allow_implicit_invocation: false`. The checker rejects one without the other.
 
 To allow another non-spec key, add it to `ALLOWLIST` in `scripts/check-skills.mjs` together with a rule for it, and list it here.
+
+## Composing skills
+
+See [ADR 0001](./docs/adr/0001-short-composable-skills.md). In short:
+
+- One job per skill, as short as possible. Reuse another skill instead of repeating its content.
+- Reference another skill with exactly ``Load the `<name>` skill.``. Never name an agent-specific tool such as Claude Code's Skill tool.
+- Declare every reference under `metadata`: `requires` (space-separated) when the skill fails without it, `uses` when it only helps. Write "if available" in the body for a `uses` reference.
+- A promoted skill depends only on promoted skills.
 
 ## Skill content
 

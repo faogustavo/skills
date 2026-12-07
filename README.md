@@ -10,6 +10,18 @@ My personal agent skills for day-to-day development. Each skill follows the open
 
 `in-progress/` holds drafts. They are hidden from installers until they are promoted.
 
+## Cross-dependencies
+
+Skills stay short and load each other (see [ADR 0001](./docs/adr/0001-short-composable-skills.md)). The plugin routes install every skill, so this only matters when you pick skills with `npx skills --skill`: also install everything in the skill's **Requires** column, or the skill will fail. **Optional** skills make the result better but are not needed.
+
+```bash
+npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --skill <required-2>
+```
+
+<!-- deps:start -->
+No cross-dependencies yet.
+<!-- deps:end -->
+
 ## Install
 
 Pick **one** route per agent. The plugin route and `npx skills` both install the same skills, so using both gives you every skill twice.
@@ -76,6 +88,7 @@ skills/
   productivity/<name>/SKILL.md   promoted
   in-progress/<name>/SKILL.md    drafts, hidden from installers
 template/                        copy this to start a new skill
+docs/adr/                        decisions about how skills are built
 .claude-plugin/                  plugin + marketplace manifests (Claude Code, Codex, Copilot)
 scripts/check-skills.mjs         validator, run in CI
 scripts/link-skills.sh           maintainer dev loop

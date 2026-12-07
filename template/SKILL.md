@@ -12,6 +12,8 @@ Copy this folder to `skills/in-progress/<name>/` and rename `name` above to matc
 
 Porting or adapting a skill from another repo? Add `source: "<upstream repo URL>"` under `metadata`, copy the upstream license into this folder as `LICENSE`, and add an entry to `THIRD_PARTY_NOTICES.md`.
 
+Need another skill? Write ``Load the `<name>` skill.`` and add its name to `metadata.requires` (it can't work without it) or `metadata.uses` (it only helps). See `docs/adr/0001-short-composable-skills.md`.
+
 ## When to use
 
 - Trigger 1

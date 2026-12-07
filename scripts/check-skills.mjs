@@ -3,7 +3,7 @@
 // Validates every skill against the Agent Skills spec (agentskills.io) plus this
 // repo's rules. Frontmatter is parsed with `yaml`, the parser the `skills`
 // installer uses, so a skill that would be skipped on install fails here first.
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 import { parseDocument } from "yaml";
 
@@ -17,6 +17,10 @@ const SPEC_KEYS = ["name", "description", "license", "compatibility", "metadata"
 const ALLOWLIST = ["disable-model-invocation"];
 const NAME_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MAX_LINES = 500;
+// ADR 0001: skills load each other with this exact phrase, and declare every
+// such reference in metadata.requires (hard) or metadata.uses (soft).
+const REF_RE = /Load the `([a-z0-9-]+)` skill/g;
+const WRITE = process.argv.includes("--write");
 
 const failures = [];
 const warnings = [];
@@ -72,6 +76,11 @@ function checkSkill(skillDir, { inProgress = false } = {}) {
     fail(where, "`metadata.source` is set, so the skill folder needs the upstream `LICENSE` file");
   }
 
+  const list = (v) => (typeof v === "string" ? v.split(/\s+/).filter(Boolean) : []);
+  const requires = list(metadata?.requires);
+  const uses = list(metadata?.uses);
+  const refs = new Set([...text.slice(match[0].length).matchAll(REF_RE)].map((m) => m[1]));
+
   const internal = metadata?.internal === "true";
   if (inProgress && !internal) fail(where, "skills in in-progress/ need `metadata.internal: \"true\"`");
   if (!inProgress && internal) fail(where, "promoted skills must not set `metadata.internal`");
@@ -94,7 +103,7 @@ function checkSkill(skillDir, { inProgress = false } = {}) {
   const lines = text.split("\n").length;
   if (lines > MAX_LINES) warnings.push(`${where}: ${lines} lines (spec recommends under ${MAX_LINES}; move detail into references/)`);
 
-  return name;
+  return { name, where, requires, uses, refs };
 }
 
 function* skillDirs(dir) {
@@ -115,6 +124,7 @@ for (const entry of readdirSync(skillsRoot, { withFileTypes: true })) {
 }
 
 const seen = new Map();
+const skills = new Map(); // name -> { bucket, where, requires, uses, refs }
 const promoted = [];
 for (const bucket of BUCKETS) {
   const bucketDir = join(skillsRoot, bucket);
@@ -122,19 +132,81 @@ for (const bucket of BUCKETS) {
   for (const dir of skillDirs(bucketDir)) {
     const rel = relative(root, dir);
     if (dirname(dir) !== bucketDir) fail(rel, "skills must sit directly under their bucket: skills/<bucket>/<name>/");
-    const name = checkSkill(dir, { inProgress: bucket === IN_PROGRESS });
+    const info = checkSkill(dir, { inProgress: bucket === IN_PROGRESS });
     const key = basename(dir);
     if (seen.has(key)) fail(rel, `duplicate skill name, also at ${seen.get(key)} (install dirs are flat)`);
     seen.set(key, rel);
-    if (name && bucket !== IN_PROGRESS) promoted.push(`./${rel}`);
+    if (info) skills.set(key, { ...info, bucket });
+    if (info?.name && bucket !== IN_PROGRESS) promoted.push(`./${rel}`);
   }
 }
 
-// 2. The template must stay a valid in-progress skill. It is internal so the
+// 2. Cross-skill dependencies (ADR 0001).
+for (const [key, s] of skills) {
+  const declared = [...s.requires, ...s.uses];
+  for (const d of s.requires) if (s.uses.includes(d)) fail(s.where, `\`${d}\` is in both metadata.requires and metadata.uses`);
+  for (const d of declared) {
+    if (d === key) fail(s.where, "a skill cannot depend on itself");
+    else if (!skills.has(d)) fail(s.where, `depends on \`${d}\`, which is not a skill in this repo`);
+    else if (s.bucket !== IN_PROGRESS && skills.get(d).bucket === IN_PROGRESS) {
+      fail(s.where, `promoted skill depends on \`${d}\`, which is still in in-progress/`);
+    }
+    if (!s.refs.has(d)) fail(s.where, `declares \`${d}\` but the body never says "Load the \`${d}\` skill."`);
+  }
+  for (const r of s.refs) {
+    if (!declared.includes(r)) fail(s.where, `body loads \`${r}\` but it is not in metadata.requires or metadata.uses`);
+  }
+}
+
+// Every hard dependency, direct or transitive: what a user must install alongside.
+function closure(key, acc = new Set([key])) {
+  for (const d of skills.get(key)?.requires ?? []) {
+    if (!acc.has(d) && skills.has(d)) {
+      acc.add(d);
+      closure(d, acc);
+    }
+  }
+  return acc;
+}
+
+// 3. README cross-dependency table, generated from the fields above.
+const readmePath = join(root, "README.md");
+const START = "<!-- deps:start -->";
+const END = "<!-- deps:end -->";
+const fmt = (names) => (names.length ? names.map((n) => `\`${n}\``).join(", ") : "none");
+const rows = [...skills]
+  .filter(([, s]) => s.bucket !== IN_PROGRESS && s.requires.length + s.uses.length > 0)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([key, s]) => {
+    const req = [...closure(key)].filter((n) => n !== key).sort();
+    const opt = s.uses.filter((n) => !req.includes(n)).sort();
+    return `| \`${key}\` | ${fmt(req)} | ${fmt(opt)} |`;
+  });
+const table = rows.length
+  ? ["| Skill | Requires (install these too) | Optional |", "| ----- | ---------------------------- | -------- |", ...rows].join("\n")
+  : "No cross-dependencies yet.";
+const readme = readFileSync(readmePath, "utf8");
+const s0 = readme.indexOf(START);
+const s1 = readme.indexOf(END);
+if (s0 < 0 || s1 < s0) {
+  fail("README.md", `missing the ${START} ... ${END} block`);
+} else {
+  const fresh = `${readme.slice(0, s0 + START.length)}\n${table}\n${readme.slice(s1)}`;
+  if (fresh !== readme) {
+    if (WRITE) {
+      writeFileSync(readmePath, fresh);
+      console.log("README.md: cross-dependency table updated.");
+    } else {
+      fail("README.md", "cross-dependency table is stale. Run `npm run check -- --write`.");
+    }
+  }
+}
+
+// 4. The template must stay a valid in-progress skill. It is internal so the
 //    installer never offers it, even when its recursive fallback finds it.
 checkSkill(join(root, "template"), { inProgress: true });
 
-// 3. Plugin manifests.
+// 5. Plugin manifests.
 const pluginPath = ".claude-plugin/plugin.json";
 const marketPath = ".claude-plugin/marketplace.json";
 const plugin = JSON.parse(readFileSync(join(root, pluginPath), "utf8"));
