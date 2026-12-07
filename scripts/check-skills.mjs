@@ -1,3 +1,5 @@
+// Adapted from mattpocock/skills (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md.
+//
 // Validates every skill against the Agent Skills spec (agentskills.io) plus this
 // repo's rules. Frontmatter is parsed with `yaml`, the parser the `skills`
 // installer uses, so a skill that would be skipped on install fails here first.
@@ -62,6 +64,12 @@ function checkSkill(skillDir, { inProgress = false } = {}) {
     const ok = metadata && typeof metadata === "object" && !Array.isArray(metadata) &&
       Object.values(metadata).every((v) => typeof v === "string");
     if (!ok) fail(where, "`metadata` must be a map of string values (quote booleans: internal: \"true\")");
+  }
+
+  // MIT (and most licenses) require the upstream notice to travel with the copy,
+  // and `npx skills` installs only the skill folder.
+  if (metadata?.source && !existsSync(join(skillDir, "LICENSE"))) {
+    fail(where, "`metadata.source` is set, so the skill folder needs the upstream `LICENSE` file");
   }
 
   const internal = metadata?.internal === "true";

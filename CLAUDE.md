@@ -37,7 +37,11 @@ To allow another non-spec key, add it to `ALLOWLIST` in `scripts/check-skills.mj
 
 - Keep `SKILL.md` under 500 lines. Move long material into `references/<topic>.md` (one level deep). Put runnable helpers in `scripts/` and static files in `assets/`.
 - Write for any agent. Do not assume Claude-only tools unless the skill is Claude-only, and if so, say that in `compatibility`.
-- When porting a skill, set `metadata.source` to the upstream repo URL and keep the upstream license notice in the skill folder if it is not MIT.
+- When porting or adapting a skill from another repo, even an MIT one:
+  - Set `metadata.source` to the upstream repo URL.
+  - Copy the upstream license into the skill folder as `LICENSE`. `npx skills` installs only the skill folder, so the notice has to travel inside it. The checker fails a skill that has `metadata.source` but no `LICENSE`.
+  - Add the project and the files to `THIRD_PARTY_NOTICES.md`, and to the Inspiration table in `README.md` if it is new.
+- Inspiration alone (ideas, structure, approach, with no copied text) needs no notice. Credit the project in the Inspiration table.
 - No emoji. No em-dashes.
 
 ## Checks and releases

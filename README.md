@@ -94,6 +94,19 @@ npm run unlink  # remove those symlinks
 
 Authoring rules live in [CLAUDE.md](./CLAUDE.md), which `AGENTS.md` links to.
 
+## Inspiration
+
+These projects inspired the development workflow these skills are built around. Thank you to their authors.
+
+| Project | Author | License |
+| ------- | ------ | ------- |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | Matt Pocock | MIT |
+| [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT |
+| [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT |
+| [backnotprop/pstack](https://github.com/backnotprop/pstack) | Lauren Tan | MIT |
+
+All four are MIT licensed. Files copied or adapted from them keep the upstream copyright notice, listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+
 ## License
 
-[MIT](./LICENSE). Skills ported from other repos keep their upstream license notice and credit the source in `metadata.source`.
+[MIT](./LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). A skill ported from another repo credits its source in `metadata.source` and ships the upstream `LICENSE` in its own folder.

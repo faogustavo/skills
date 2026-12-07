@@ -4,12 +4,13 @@ description: One sentence on what the skill does. Then "Use when ..." with the c
 license: MIT
 metadata:
   internal: "true"
-  source: "https://github.com/<owner>/<repo> (only for ported skills; delete otherwise)"
 ---
 
 # Template
 
 Copy this folder to `skills/in-progress/<name>/` and rename `name` above to match the folder. Keep `internal: "true"` until the skill is promoted.
+
+Porting or adapting a skill from another repo? Add `source: "<upstream repo URL>"` under `metadata`, copy the upstream license into this folder as `LICENSE`, and add an entry to `THIRD_PARTY_NOTICES.md`.
 
 ## When to use
 

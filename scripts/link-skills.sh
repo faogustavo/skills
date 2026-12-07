@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Adapted from mattpocock/skills (MIT, (c) 2026 Matt Pocock). See THIRD_PARTY_NOTICES.md.
+#
 # Dev-only: symlinks every promoted and in-progress skill in this repo into the
 # local skill dirs each agent reads, so edits go live without reinstalling.
 # Use this INSTEAD of the plugin or `npx skills` routes on the maintainer's
