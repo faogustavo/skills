@@ -6,7 +6,7 @@ My personal agent skills for day-to-day development. Each skill follows the open
 
 | Bucket | Skill | What it does |
 | ------ | ----- | ------------ |
-| | | No promoted skills yet. |
+| productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 
 `in-progress/` holds drafts. They are hidden from installers until they are promoted.
 
