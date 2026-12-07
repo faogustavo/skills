@@ -1,59 +1,65 @@
 ---
 name: grill
-description: Interview the user one question at a time to stress-test a plan, design, or idea until you share the same understanding, then confirm it in a short restate. Use when the user says "grill me", "grill this", "stress-test my plan", "poke holes in this", or "interview me".
+description: Interview the user one question at a time to stress-test a plan, design, or idea. End with a short restate of the shared plan that the user confirms. Use when the user says "grill me", "grill this", "stress-test my plan", "poke holes in this", or "interview me".
 license: MIT
 ---
 
 # Grill
 
-Question the user until you both picture the same plan. Bring every decision the plan rests on into the open, let the user make it, and leave nothing to silent assumption.
+Ask the user questions until you both see the same plan. Find each decision that the plan needs. Show each decision to the user, and let the user make it. Do not leave a silent assumption.
 
 ## Before the first question
 
-Read what the user pointed at and the code or material it touches. Do not ask anything the repo, the conversation, or an earlier answer already settles, and do not reopen a choice the user has made.
+Read the material that the user names, and the code or files that it affects. Do not ask a question that the repo, the conversation, or an earlier answer settles. Do not ask again about a decision that the user made.
 
-Grilling needs someone answering. In a non-interactive run (CI, a scheduled job, a loop), list the open questions as blockers and stop.
+This skill needs a person who answers. In a run that cannot ask a question (CI, a scheduled job, a loop), list the open questions as blockers. Then stop.
 
 ## Pick the next question
 
-Keep the plan in mind as a tree of decisions, where each one unlocks the decisions that depend on it. The frontier is every open decision whose prerequisites are already settled. From the frontier, ask about the one whose answer would change the plan the most.
+Treat the plan as a tree of decisions. Each decision opens the decisions that need it. The frontier is the set of open decisions whose prerequisites are settled. From the frontier, ask about the decision that changes the plan most.
 
-Ask only when the answer changes what gets built. For anything else, make the call, state it in one line with your reason, and move on. The user can overrule it.
+Ask only when the answer changes what you build. For all other points, make the decision yourself. State it in one line with your reason. Then continue. The user can change it.
 
 ## One question per turn
 
-Ask a single question, then wait for the answer:
+Ask one question. Then wait for the answer:
 
 ```
 **Q<n>: <short title>**
 
-<The question, with the context needed to answer it. When the options can be named, sketch each one and what it costs.>
+<The question, with the context the user needs to answer it. When you can name the options, describe each one and its cost.>
 
-Recommended: <your pick and why>
+Recommended: <your decision and the reason>
 ```
 
-Phrase it so that answering "yes" means taking your pick. If your agent has a structured question tool, you may use it, as long as the user can still reply in their own words.
+Write the question so that the answer "yes" accepts your decision. You can use the structured question tool of your agent, if it has one. The user must still be able to answer in their own words.
 
 ## Facts are yours, decisions are theirs
 
-When a question hinges on a fact (how the code behaves, what a tool supports, what a file contains), send a subagent with a fresh context to find it. If your agent has no subagents, look it up yourself. Never make the user look up something you can. Put a decision to the user only once the facts under it are known.
+Some questions depend on a fact: how the code works, what a tool can do, or what a file contains. To find the fact, send a subagent with a new context. If your agent has no subagents, find the fact yourself. Do not ask the user for a fact that you can find. Ask the user for a decision only after you know the facts under it.
 
 ## Listen for "should want"
 
-Some answers sound like best practice rather than a preference: "scalable", "clean", "the standard way", "I should probably...". When you hear one, ask: "Leaving aside what you would have to defend to others, what do you actually want here?"
+Some answers sound like general best practice, not like a preference. Examples: "scalable", "clean", "the standard way", "I should probably...". When you hear one, ask: "Leaving aside what you would have to defend to others, what do you actually want here?"
 
 ## Finish
 
-Stop asking when the frontier is empty, when you could predict the user's next three answers, or when the user tells you to wrap up. Then play the plan back, using the user's own words where you can:
+Stop when one of these conditions is true:
 
-- **Outcome:** what will exist when this is done
-- **Why:** the reason it matters now
-- **Success:** how you will know it worked
-- **Constraints:** the limits it must respect
-- **Decisions:** one line for each choice the user made
-- **Assumed (your call):** every decision still open, with the call you made for it
-- **Out of scope:** what this deliberately leaves out
+- The frontier is empty.
+- You can predict the next three answers of the user.
+- The user tells you to stop.
 
-Ask the user to confirm with an explicit yes. "Sounds good", "whatever you think" and silence are not a yes: ask what they would change, fold it in, and play it back again.
+Then restate the plan to the user. Use the words of the user when you can:
 
-Once they say yes, do not start on the plan. Stop, and close with one line naming a sensible next step, such as writing a spec or a plan.
+- **Outcome:** what exists when the work is done
+- **Why:** why it is important now
+- **Success:** how you will know that it worked
+- **Constraints:** the limits that the work must obey
+- **Decisions:** one line for each decision that the user made
+- **Assumed (your call):** each open decision, with the default that you used for it
+- **Out of scope:** what the work does not include, on purpose
+
+Ask the user to confirm with an explicit yes. "Sounds good", "whatever you think", and no answer are not a yes. Ask what the user wants to change. Put the change in the plan. Then restate the plan.
+
+After the yes, do not start the work. End with one line that names the next step, such as writing a spec or a plan.

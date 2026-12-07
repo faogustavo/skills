@@ -1,62 +1,107 @@
 # Repo rules
 
-This repo publishes agent skills, which `npx skills` and the Claude Code, Codex and Copilot plugin routes install. `AGENTS.md` is a symlink to this file. Edit this one.
+This repo contains agent skills. Two install routes install them: the `npx skills` route, and the plugin route for Claude Code, Codex, and Copilot. `AGENTS.md` is a symlink to this file. Edit this file only.
 
-Decisions behind these rules live in `docs/adr/`. Read the relevant ADR before a structural change, and record new decisions there.
+The decisions behind these rules are in `docs/adr/`. Read the related ADR before a structural change. Record each new decision there. Use the terms in [docs/GLOSSARY.md](./docs/GLOSSARY.md).
 
 ## Buckets
 
-- `skills/engineering/`: promoted coding and engineering skills.
-- `skills/productivity/`: promoted workflow and writing skills.
-- `skills/in-progress/`: drafts. Every skill here sets `metadata.internal: "true"`, which hides it from `npx skills` and keeps it out of `plugin.json`.
+- `skills/engineering/`: promoted skills for code and engineering.
+- `skills/productivity/`: promoted skills for workflow and writing.
+- `skills/in-progress/`: drafts. Each skill here sets `metadata.internal: "true"`. This value hides the skill from `npx skills` and keeps it out of `plugin.json`.
 
-A skill lives at `skills/<bucket>/<name>/SKILL.md`. Names are unique across buckets, because install directories are flat.
+A skill is at `skills/<bucket>/<name>/SKILL.md`. Each name is unique across all buckets, because install folders are flat.
 
-## Adding a skill
+## Add a skill
 
 1. Copy `template/` to `skills/in-progress/<name>/`.
-2. Set `name` to the folder name and write the `description`: what the skill does, then "Use when ..." with concrete triggers.
-3. Run `npm run check`.
+2. Set `name` to the folder name.
+3. Write the `description`: what the skill does, then "Use when ..." with concrete triggers.
+4. Run `npm run check`.
 
-## Promoting a skill
+## Promote a skill
 
 1. Move the folder to `engineering/` or `productivity/`.
-2. Delete `internal: "true"` from `metadata`.
+2. Remove `internal: "true"` from `metadata`.
 3. Add `./skills/<bucket>/<name>` to `skills` in `.claude-plugin/plugin.json`.
 4. Add a row to the Skills table in `README.md`.
-5. Run `npm run check -- --write` to refresh the README cross-dependency table, then `npm run check`.
+5. Run `npm run check -- --write`. This command updates the cross-dependency table in `README.md`.
+6. Run `npm run check`.
 
 ## Frontmatter
 
-Only portable keys, which `scripts/check-skills.mjs` enforces:
+Use only portable keys. The checker (`scripts/check-skills.mjs`) rejects other keys.
 
-- From the spec: `name`, `description`, `license`, `compatibility`, `metadata` (string values only), `allowed-tools`.
-- Allowlisted: `disable-model-invocation`. Set it to `true` only together with `agents/openai.yaml` containing `policy.allow_implicit_invocation: false`. The checker rejects one without the other.
+- Keys from the specification: `name`, `description`, `license`, `compatibility`, `metadata` (string values only), `allowed-tools`.
+- Allowed extra key: `disable-model-invocation`. Set it to `true` only when `agents/openai.yaml` sets `policy.allow_implicit_invocation: false`. The checker rejects either key when the other is missing.
 
-To allow another non-spec key, add it to `ALLOWLIST` in `scripts/check-skills.mjs` together with a rule for it, and list it here.
+To allow another extra key:
+
+1. Add the key to `ALLOWLIST` in `scripts/check-skills.mjs`.
+2. Add a rule for the key in the checker.
+3. Add the key to this list.
 
 ## Composing skills
 
-See [ADR 0001](./docs/adr/0001-short-composable-skills.md). In short:
+[ADR 0001](./docs/adr/0001-short-composable-skills.md) gives the full decision. The short rules:
 
-- One job per skill, as short as possible. Reuse another skill instead of repeating its content.
-- Reference another skill with exactly ``Load the `<name>` skill.``. Never name an agent-specific tool such as Claude Code's Skill tool.
-- Declare every reference under `metadata`: `requires` (space-separated) when the skill fails without it, `uses` when it only helps. Write "if available" in the body for a `uses` reference.
+- Give each skill one job. Make it as short as possible.
+- Load another skill. Do not copy its content.
+- To load another skill, write ``Load the `<name>` skill`` exactly. Text can follow the name: ``Load the `tdd` skill to build each ticket.``
+- Do not name a tool that only one agent has, such as the Skill tool of Claude Code.
+- Declare each loaded skill under `metadata`:
+  - `requires`: the skill fails without it. Separate names with spaces.
+  - `uses`: the skill is better with it but works without it. In the body, add "if available" to the load sentence.
 - A promoted skill depends only on promoted skills.
 
 ## Skill content
 
-- Keep `SKILL.md` under 500 lines. Move long material into `references/<topic>.md` (one level deep). Put runnable helpers in `scripts/` and static files in `assets/`.
-- Write for any agent. Do not assume Claude-only tools unless the skill is Claude-only, and if so, say that in `compatibility`.
-- When porting or adapting a skill from another repo, even an MIT one:
-  - Set `metadata.source` to the upstream repo URL.
-  - Copy the upstream license into the skill folder as `LICENSE`. `npx skills` installs only the skill folder, so the notice has to travel inside it. The checker fails a skill that has `metadata.source` but no `LICENSE`.
-  - Add the project and the files to `THIRD_PARTY_NOTICES.md`, and to the Inspiration table in `README.md` if it is new.
-- Inspiration alone (ideas, structure, approach, with no copied text) needs no notice. Credit the project in the Inspiration table.
-- No emoji. No em-dashes.
+- Keep `SKILL.md` under 500 lines. Move long material to `references/<topic>.md`, one level deep.
+- Put scripts in `scripts/` and static files in `assets/`.
+- Write for all agents. Use a tool of one agent only in a skill for that agent. Then state that agent in `compatibility`.
+- End each step of a skill with a condition that the agent can check, such as "Done when ...".
+- When you port or adapt a skill from another repo, do these steps. They also apply when the license is MIT.
+  1. Set `metadata.source` to the URL of the source repo.
+  2. Copy the source license into the skill folder as `LICENSE`. `npx skills` installs only the skill folder, so the notice must be in that folder. The checker fails a skill that has `metadata.source` but no `LICENSE`.
+  3. Add the project and the files to `THIRD_PARTY_NOTICES.md`.
+  4. Add the project to the Inspiration table in `README.md` if the table does not have it.
+- A skill that uses only ideas, structure, or approach from a project, with no copied text, needs no notice. Add the project to the Inspiration table.
+
+## Writing rules
+
+[ADR 0002](./docs/adr/0002-ste-based-plain-english.md) gives the decision. The full rules are in [plain-english.md](./skills/productivity/write-skill/references/plain-english.md).
+
+Two modes:
+
+- **Strict**: `SKILL.md` files, their reference files, and this file. Obey all rules.
+- **Light**: `README.md`, the ADRs, the glossary, and `THIRD_PARTY_NOTICES.md`. Obey the sentence rules. Treat the word rules as advice.
+
+Sentence rules:
+
+- Use the active voice.
+- Give one instruction in each sentence.
+- Use 20 words maximum in an instruction and 25 words maximum in a description.
+- Use one-word verbs, not phrasal verbs: "start", not "kick off".
+- Use simple tenses: "the check failed", not "the check has failed".
+- Use three nouns maximum in a noun group.
+- Keep all the words of a sentence. Do not remove articles or verbs to make it shorter.
+- Keep each hedge, condition, and number.
+- Give each paragraph one topic and six sentences maximum.
+- Use a list for three or more steps or conditions.
+- Do not use semicolons, em dashes, or emoji.
+
+Word rules:
+
+- Use one word for one meaning. Use the glossary terms.
+- Use the verb, not a noun made from the verb: "check the file", not "do a check of the file".
 
 ## Checks and releases
 
-- Run `npm run check` before every commit. CI runs it too, and also checks that `npx skills` discovers every promoted skill.
-- After editing either `.claude-plugin/*.json`, run `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json --strict`. The plugin check warns `ICON_MISSING` until `.claude-plugin/icon.png` exists, so it only passes `--strict` once an icon is added.
-- To release, bump `version` in `.claude-plugin/plugin.json` (semver), commit, and tag `vX.Y.Z`. Plugin installs only update when the version changes. `npx skills update` follows the default branch.
+- Run `npm run check` before each commit. CI also runs it. CI also checks that `npx skills` finds each promoted skill.
+- After you edit `plugin.json` or `marketplace.json` in `.claude-plugin/`, run `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json --strict`.
+- The plugin check gives the warning `ICON_MISSING` until `.claude-plugin/icon.png` exists. Thus the plugin check passes `--strict` only after you add an icon.
+- To release:
+  1. Increase `version` in `.claude-plugin/plugin.json`. Use semver.
+  2. Commit.
+  3. Add the tag `vX.Y.Z`.
+- Plugin installs update only when the version changes. `npx skills update` uses the default branch.

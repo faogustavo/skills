@@ -1,6 +1,6 @@
 # Third-party notices
 
-This repo includes material copied or adapted from the projects below. Each is used under its license, reproduced here with its copyright notice.
+This repo contains material that we copied or adapted from the projects below. We use each project under its license. The license and its copyright notice follow each entry.
 
 ## mattpocock/skills
 

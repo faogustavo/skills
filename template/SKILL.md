@@ -1,6 +1,6 @@
 ---
 name: template
-description: One sentence on what the skill does. Then "Use when ..." with the concrete triggers (phrases, file types, situations) that should make an agent load it.
+description: One sentence on what the skill does. Then "Use when ..." with the concrete triggers (phrases, file types, situations) that make an agent load it.
 license: MIT
 metadata:
   internal: "true"
@@ -8,11 +8,17 @@ metadata:
 
 # Template
 
-Copy this folder to `skills/in-progress/<name>/` and rename `name` above to match the folder. Keep `internal: "true"` until the skill is promoted.
+Copy this folder to `skills/in-progress/<name>/`. Change `name` above to the folder name. Keep `internal: "true"` until you promote the skill.
 
-Porting or adapting a skill from another repo? Add `source: "<upstream repo URL>"` under `metadata`, copy the upstream license into this folder as `LICENSE`, and add an entry to `THIRD_PARTY_NOTICES.md`.
+To port or adapt a skill from another repo:
 
-Need another skill? Write ``Load the `<name>` skill.`` and add its name to `metadata.requires` (it can't work without it) or `metadata.uses` (it only helps). See `docs/adr/0001-short-composable-skills.md`.
+1. Add `source: "<URL of the source repo>"` under `metadata`.
+2. Copy the source license into this folder as `LICENSE`.
+3. Add an entry to `THIRD_PARTY_NOTICES.md`.
+
+To load another skill, write ``Load the `<name>` skill.``. Then add its name to `metadata.requires` if this skill fails without it. Add it to `metadata.uses` if it only makes the result better. Read `docs/adr/0001-short-composable-skills.md` for the full rules.
+
+Write in plain English. Read `skills/productivity/write-skill/references/plain-english.md` and `docs/GLOSSARY.md`.
 
 ## When to use
 
@@ -21,9 +27,9 @@ Need another skill? Write ``Load the `<name>` skill.`` and add its name to `meta
 
 ## Steps
 
-1. First bounded action.
-2. Second bounded action.
+1. First action, with a "Done when ..." condition.
+2. Second action, with a "Done when ..." condition.
 
 ## References
 
-Keep this file under 500 lines. Move long material into `references/<topic>.md` (one level deep) and link it here. Put runnable helpers in `scripts/` and static files in `assets/`.
+Keep this file under 500 lines. Move long material to `references/<topic>.md`, one level deep, and link it here. Put scripts in `scripts/` and static files in `assets/`.

@@ -1,6 +1,6 @@
 # faogustavo/skills
 
-My personal agent skills for day-to-day development. Each skill follows the open [Agent Skills spec](https://agentskills.io/specification), so it works in Claude Code, Codex, GitHub Copilot, Junie, Antigravity and any other agent that `npx skills` supports.
+My personal agent skills for day-to-day development. Each skill follows the open [Agent Skills specification](https://agentskills.io/specification). Thus it works in Claude Code, Codex, GitHub Copilot, Junie, Antigravity, and all other agents that `npx skills` supports.
 
 ## Skills
 
@@ -9,11 +9,11 @@ My personal agent skills for day-to-day development. Each skill follows the open
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 | productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
 
-`in-progress/` holds drafts. They are hidden from installers until they are promoted.
+`in-progress/` holds in-progress skills (drafts). Install routes do not offer them until they are promoted.
 
 ## Cross-dependencies
 
-Skills stay short and load each other (see [ADR 0001](./docs/adr/0001-short-composable-skills.md)). The plugin routes install every skill, so this only matters when you pick skills with `npx skills --skill`: also install everything in the skill's **Requires** column, or the skill will fail. **Optional** skills make the result better but are not needed.
+Skills stay short and load each other (see [ADR 0001](./docs/adr/0001-short-composable-skills.md)). The plugin routes install all skills. Use this section only when you select skills with `npx skills --skill`. In that case, also install each skill in the **Requires** column of that skill's row, or the skill fails. **Optional** skills make the result better but are not necessary.
 
 ```bash
 npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --skill <required-2>
@@ -27,7 +27,7 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 
 ## Install
 
-Pick **one** route per agent. The plugin route and `npx skills` both install the same skills, so using both gives you every skill twice.
+Select **one** route for each agent. The plugin route and `npx skills` install the same skills. If you use both, you get each skill two times.
 
 ### Claude Code (plugin, updates itself)
 
@@ -50,7 +50,7 @@ copilot plugin marketplace add faogustavo/skills
 copilot plugin install faogustavo-skills@faogustavo
 ```
 
-To get updates automatically, add this once to `~/.copilot/settings.json`:
+For automatic updates, add this to `~/.copilot/settings.json` one time:
 
 ```json
 {
@@ -62,7 +62,7 @@ To get updates automatically, add this once to `~/.copilot/settings.json`:
 
 In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/faogustavo/skills`.
 
-### Junie, Antigravity and every other agent (`npx skills`, manual updates)
+### Junie, Antigravity, and all other agents (`npx skills`, manual updates)
 
 ```bash
 npx skills@latest add faogustavo/skills -a <agent>     # junie, antigravity, cursor, opencode, ...; omit -a to choose
@@ -70,9 +70,9 @@ npx skills@latest add faogustavo/skills -a <agent> -g  # install for your user i
 npx skills@latest add faogustavo/skills --skill <name> # one skill only
 ```
 
-`npx skills` also works for Claude Code (`-a claude-code`), Codex (`-a codex`) and Copilot (`-a github-copilot`) if you prefer editable copies over a plugin.
+`npx skills` also works for Claude Code (`-a claude-code`), Codex (`-a codex`), and Copilot (`-a github-copilot`). Use it if you prefer copies that you can edit, not a plugin.
 
-To update, run `npx skills@latest update`. Re-run `add` to pick up skills added since your last install.
+To update, run `npx skills@latest update`. To get skills that were added after your last install, run `add` again.
 
 ### Gemini CLI
 
@@ -81,7 +81,7 @@ gemini skills install https://github.com/faogustavo/skills.git --path skills/eng
 gemini skills install https://github.com/faogustavo/skills.git --path skills/productivity
 ```
 
-Re-run both commands to update.
+To update, run both commands again.
 
 ## Repo layout
 
@@ -89,11 +89,12 @@ Re-run both commands to update.
 skills/
   engineering/<name>/SKILL.md    promoted
   productivity/<name>/SKILL.md   promoted
-  in-progress/<name>/SKILL.md    drafts, hidden from installers
+  in-progress/<name>/SKILL.md    drafts, not offered by install routes
 template/                        copy this to start a new skill
 docs/adr/                        decisions about how skills are built
+docs/GLOSSARY.md                 one word for each repo concept
 .claude-plugin/                  plugin + marketplace manifests (Claude Code, Codex, Copilot)
-scripts/check-skills.mjs         validator, run in CI
+scripts/check-skills.mjs         checker, run in CI
 scripts/link-skills.sh           maintainer dev loop
 ```
 
@@ -101,18 +102,18 @@ scripts/link-skills.sh           maintainer dev loop
 
 ```bash
 npm install
-npm run check   # validate every skill and both manifests
+npm run check   # check every skill and both manifests
 npm run link    # symlink repo skills into Claude Code, ~/.agents/skills and Antigravity
 npm run unlink  # remove those symlinks
 ```
 
-`npm run link` is for working on this repo. It replaces both install routes on that machine.
+`npm run link` is for work on this repo. On that machine, it replaces both install routes.
 
-Authoring rules live in [CLAUDE.md](./CLAUDE.md), which `AGENTS.md` links to.
+The rules for contributors are in [CLAUDE.md](./CLAUDE.md). `AGENTS.md` links to it. Repo text follows the plain-English rules of [ADR 0002](./docs/adr/0002-ste-based-plain-english.md) and the words in [docs/GLOSSARY.md](./docs/GLOSSARY.md).
 
 ## Inspiration
 
-These projects inspired the development workflow these skills are built around. Thank you to their authors.
+These projects inspired the workflow and the writing rules of these skills. Thank you to their authors.
 
 | Project | Author | License |
 | ------- | ------ | ------- |
@@ -120,9 +121,18 @@ These projects inspired the development workflow these skills are built around. 
 | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | Addy Osmani | MIT |
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Lauren Tan | MIT |
+| [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | Dustin Yuchen Teng | MIT |
 
-All four are MIT licensed. Files copied or adapted from them keep the upstream copyright notice, listed in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md).
+All five projects use the MIT license. Files that we copied or adapted from them keep the copyright notice of the source. [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) lists them.
+
+## Recommended tools
+
+These tools work well with the skills in this repo. They are not dependencies.
+
+| Tool | What it does |
+| ---- | ------------ |
+| [asd-ste100](https://github.com/danyuchn/asd-ste100-skill) | Rewrites text in Simplified Technical English, so that an agent cannot read it in two ways. It also has a linter for the sentence rules. Use it with the writing rules of [ADR 0002](./docs/adr/0002-ste-based-plain-english.md). The repo has the install steps. |
 
 ## License
 
-[MIT](./LICENSE). Third-party notices are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). A skill ported from another repo credits its source in `metadata.source` and ships the upstream `LICENSE` in its own folder.
+[MIT](./LICENSE). The third-party notices are in [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md). A skill that we port from another repo names its source in `metadata.source`. It also has the `LICENSE` of the source in its own folder.

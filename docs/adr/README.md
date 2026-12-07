@@ -1,14 +1,15 @@
 # Architecture decision records
 
-Decisions about how skills in this repo are built and shipped. Read the relevant ADRs before structural changes.
+These records explain how the skills in this repo are built and shipped. Read the related records before a structural change.
 
 ## Format
 
-- One file per decision: `NNNN-slug.md`, numbered in sequence (`0001`, `0002`, ...).
-- Title, then the decision and why, in a few short paragraphs. Add a "Considered options" section only when it records a real alternative.
-- An ADR can be one paragraph. Its value is recording *that* a decision was made and *why*.
-- When a decision changes, write a new ADR, name the old approach in its "Considered options" ("we did this, and dropped it, because..."), and delete the old file. Git keeps the history.
+- Write one file for each decision, named `NNNN-slug.md`. Number the files in sequence: `0001`, `0002`, and so on.
+- Start with a title. Then give the decision and the reason in a few short paragraphs. Add a "Considered options" section only for a real alternative.
+- A record can be one paragraph. It records that a decision was made, and why.
+- When a decision changes, write a new record. Name the old approach in its "Considered options" section, with the reason it was dropped. Then delete the old file. Git keeps the history.
 
 ## Index
 
 - [0001: Short, composable skills](./0001-short-composable-skills.md)
+- [0002: Plain English based on ASD-STE100](./0002-ste-based-plain-english.md)
