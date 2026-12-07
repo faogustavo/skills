@@ -1,0 +1,50 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  skills:
+    name: Skills
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    env:
+      DISABLE_TELEMETRY: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate skills and manifests
+        run: npm run check
+
+      - name: Installer discovers every promoted skill
+        run: |
+          shopt -s nullglob
+          promoted=(skills/engineering/*/SKILL.md skills/productivity/*/SKILL.md)
+          if [ ${#promoted[@]} -eq 0 ]; then
+            echo "No promoted skills yet; skipping."
+            exit 0
+          fi
+          out="$(npx -y skills@latest add . --list 2>&1 | sed 's/\x1b\[[0-9;]*m//g')"
+          echo "$out"
+          missing=0
+          for f in "${promoted[@]}"; do
+            name="$(basename "$(dirname "$f")")"
+            if ! grep -qE "^│ +${name}\s*\$" <<<"$out"; then
+              echo "::error::npx skills did not discover $name"
+              missing=1
+            fi
+          done
+          exit $missing

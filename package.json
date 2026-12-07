@@ -1,0 +1,20 @@
+{
+  "name": "faogustavo-skills",
+  "private": true,
+  "description": "Gustavo Fao Valvassori's agent skills for day-to-day development",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/faogustavo/skills"
+  },
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-skills.mjs",
+    "link": "bash scripts/link-skills.sh",
+    "unlink": "bash scripts/link-skills.sh --unlink"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  },
+  "packageManager": "npm@10.9.4"
+}

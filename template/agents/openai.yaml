@@ -1,0 +1,8 @@
+# Optional Codex UI metadata. Delete this file if you don't need it.
+# For a slash-only skill, set `disable-model-invocation: true` in SKILL.md AND
+# uncomment the policy block below. The checker rejects one without the other.
+interface:
+  display_name: "Template"
+  short_description: "One-line summary shown in the Codex skill picker"
+# policy:
+#   allow_implicit_invocation: false

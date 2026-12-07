@@ -1,0 +1,99 @@
+# faogustavo/skills
+
+My personal agent skills for day-to-day development. Each skill follows the open [Agent Skills spec](https://agentskills.io/specification), so it works in Claude Code, Codex, GitHub Copilot, Junie, Antigravity and any other agent that `npx skills` supports.
+
+## Skills
+
+| Bucket | Skill | What it does |
+| ------ | ----- | ------------ |
+| | | No promoted skills yet. |
+
+`in-progress/` holds drafts. They are hidden from installers until they are promoted.
+
+## Install
+
+Pick **one** route per agent. The plugin route and `npx skills` both install the same skills, so using both gives you every skill twice.
+
+### Claude Code (plugin, updates itself)
+
+```bash
+claude plugin marketplace add faogustavo/skills
+claude plugin install faogustavo-skills@faogustavo
+```
+
+### Codex (plugin, updates at startup)
+
+```bash
+codex plugin marketplace add faogustavo/skills
+codex plugin add faogustavo-skills@faogustavo
+```
+
+### GitHub Copilot CLI (plugin)
+
+```bash
+copilot plugin marketplace add faogustavo/skills
+copilot plugin install faogustavo-skills@faogustavo
+```
+
+To get updates automatically, add this once to `~/.copilot/settings.json`:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "faogustavo": { "source": { "source": "github", "repo": "faogustavo/skills" }, "autoUpdate": true }
+  }
+}
+```
+
+In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/faogustavo/skills`.
+
+### Junie, Antigravity and every other agent (`npx skills`, manual updates)
+
+```bash
+npx skills@latest add faogustavo/skills -a <agent>     # junie, antigravity, cursor, opencode, ...; omit -a to choose
+npx skills@latest add faogustavo/skills -a <agent> -g  # install for your user instead of this project
+npx skills@latest add faogustavo/skills --skill <name> # one skill only
+```
+
+`npx skills` also works for Claude Code (`-a claude-code`), Codex (`-a codex`) and Copilot (`-a github-copilot`) if you prefer editable copies over a plugin.
+
+To update, run `npx skills@latest update`. Re-run `add` to pick up skills added since your last install.
+
+### Gemini CLI
+
+```bash
+gemini skills install https://github.com/faogustavo/skills.git --path skills/engineering
+gemini skills install https://github.com/faogustavo/skills.git --path skills/productivity
+```
+
+Re-run both commands to update.
+
+## Repo layout
+
+```
+skills/
+  engineering/<name>/SKILL.md    promoted
+  productivity/<name>/SKILL.md   promoted
+  in-progress/<name>/SKILL.md    drafts, hidden from installers
+template/                        copy this to start a new skill
+.claude-plugin/                  plugin + marketplace manifests (Claude Code, Codex, Copilot)
+scripts/check-skills.mjs         validator, run in CI
+scripts/link-skills.sh           maintainer dev loop
+```
+
+## Development
+
+```bash
+npm install
+npm run check   # validate every skill and both manifests
+npm run link    # symlink repo skills into Claude Code, ~/.agents/skills and Antigravity
+npm run unlink  # remove those symlinks
+```
+
+`npm run link` is for working on this repo. It replaces both install routes on that machine.
+
+Authoring rules live in [CLAUDE.md](./CLAUDE.md), which `AGENTS.md` links to.
+
+## License
+
+[MIT](./LICENSE). Skills ported from other repos keep their upstream license notice and credit the source in `metadata.source`.

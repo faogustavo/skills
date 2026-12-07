@@ -1,0 +1,17 @@
+{
+  "name": "faogustavo",
+  "owner": {
+    "name": "Gustavo Fao Valvassori",
+    "url": "https://github.com/faogustavo"
+  },
+  "description": "Gustavo Fao Valvassori's agent skills",
+  "plugins": [
+    {
+      "name": "faogustavo-skills",
+      "source": "./",
+      "description": "Gustavo Fao Valvassori's agent skills for day-to-day development",
+      "category": "engineering",
+      "keywords": ["skills", "agent-skills", "engineering", "productivity"]
+    }
+  ]
+}
