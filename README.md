@@ -6,8 +6,10 @@ My personal agent skills for day-to-day development. Each skill follows the open
 
 | Bucket | Skill | What it does |
 | ------ | ----- | ------------ |
+| engineering | [`compose-motion`](./skills/engineering/compose-motion) | Companion of `motion-design`. Adds Jetpack Compose and Compose Multiplatform animation APIs, lifecycle, and cost rules. |
 | engineering | [`do-code-review`](./skills/engineering/do-code-review) | Reviews a code change for correctness, spec fit, readability, architecture, security, and performance, then gives a verdict. |
 | engineering | [`mobile-security-review`](./skills/engineering/mobile-security-review) | Companion of `do-code-review`. Adds Android and iOS security checks based on OWASP MASVS. |
+| engineering | [`motion-design`](./skills/engineering/motion-design) | Writes or reviews UI motion: whether a change moves, its timing, its choreography, and its reduced-motion result. |
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 | productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
 
@@ -26,6 +28,7 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 <!-- deps:start -->
 | Skill | Requires (install these too) | Optional |
 | ----- | ---------------------------- | -------- |
+| `compose-motion` | `motion-design` | none |
 | `mobile-security-review` | `do-code-review` | none |
 | `write-skill` | `grill` | none |
 <!-- deps:end -->
@@ -127,8 +130,14 @@ These projects inspired the workflow and the writing rules of these skills. Than
 | [obra/superpowers](https://github.com/obra/superpowers) | Jesse Vincent | MIT |
 | [backnotprop/pstack](https://github.com/backnotprop/pstack) | Lauren Tan | MIT |
 | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | Dustin Yuchen Teng | MIT |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | Emil Kowalski | MIT |
+| [mblode/agent-skills](https://github.com/mblode/agent-skills) | Matthew Blode | MIT |
+| [LottieFiles/motion-design-skill](https://github.com/LottieFiles/motion-design-skill) | LottieFiles | MIT |
+| [chrisbanes/skills](https://github.com/chrisbanes/skills) | Chris Banes | Apache-2.0 |
+| [athevon/genjutsu](https://github.com/athevon/genjutsu) | Adrien Thevon | MIT |
+| [aldefy/compose-skill](https://github.com/aldefy/compose-skill) | Adit Lal | MIT |
 
-All five projects use the MIT license. Files that we copied or adapted from them keep the copyright notice of the source. [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) lists them.
+Each project keeps its own license. Files that we copied or adapted from them keep the copyright notice of the source. [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) lists them.
 
 ## Recommended tools
 

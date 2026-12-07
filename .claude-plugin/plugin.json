@@ -11,8 +11,10 @@
   "license": "MIT",
   "keywords": ["skills", "agent-skills", "engineering", "productivity"],
   "skills": [
+    "./skills/engineering/compose-motion",
     "./skills/engineering/do-code-review",
     "./skills/engineering/mobile-security-review",
+    "./skills/engineering/motion-design",
     "./skills/productivity/grill",
     "./skills/productivity/write-skill"
   ]

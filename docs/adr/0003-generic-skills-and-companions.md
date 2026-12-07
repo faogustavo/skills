@@ -26,6 +26,16 @@ A core skill can use an open data service that covers all stacks, such as the [O
 
 The vendor rule prevents lock-in: a core that needs GitHub fails for GitLab users. A service with these conditions fails for nobody. `do-code-review` uses OSV under this exception.
 
+### Exception: accessibility settings and standards for all stacks
+
+A core skill can name the accessibility settings of the operating systems and the accessibility standards that apply to all stacks, such as the reduced-motion setting and WCAG. These rules apply:
+
+- The skill gives one row for each platform: the name of the setting, the API that reads it, and the event that reports a change. It gives no implementation code.
+- The skill states each standard in its own words, with a link to the source.
+- The material is in a reference file of the core, not in its steps.
+
+An accessibility duty applies in each stack, and a project with no companion still needs it. `motion-design` uses this exception for reduced motion.
+
 ## Companions
 
 A companion obeys these rules:
@@ -81,4 +91,5 @@ The checker cannot tell whether a core skill is generic. The author and the revi
 - **A core skill as the parent of each stack skill.** Dropped: a thin, artificial core adds one more load and gives nothing.
 - **Flat companions only.** Dropped: stacks have layers. Without chains, a framework companion must load the language companion in a second way.
 - **OSV only in a companion, or only in `mobile-security-review`.** Dropped: OSV works for each stack, so each review must get the check. A companion for OSV also fits the hook badly, because it matches each project.
+- **Platform accessibility notes only in companions.** Dropped: a project with no companion then gets no reduced-motion notes, and the duty applies in each stack.
 - **The rules now, the checker later.** Dropped: the user wanted the rules enforced from the first companion.

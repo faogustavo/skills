@@ -61,6 +61,7 @@ To allow another extra key:
 - A stack is a language, a framework, a platform, a standard, or a vendor and its tools.
 - A core skill names no stack. It assumes only git, a shell, and the project's own commands to test, build, and lint.
 - Exception: a core skill can use an open data service that covers all stacks, such as OSV. The skill must work without it and send it no private data.
+- Exception: a core skill can name the accessibility settings of each platform and the accessibility standards for all stacks, such as the reduced-motion setting and WCAG. Put them in a reference file, one row for each platform, with no implementation code.
 - In a core skill, write examples in prose or in pseudocode. Put real code in a companion.
 - Put material for one stack in a companion. A companion obeys these rules:
   - Its description starts with ``Extends `<parent>` with ...``.
