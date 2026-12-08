@@ -1,0 +1,3 @@
+interface:
+  display_name: "To tickets"
+  short_description: "Split an approved spec into vertical-slice tickets"

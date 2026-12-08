@@ -101,8 +101,6 @@ Spikes: <path of each spike, relative to the work folder, or none>
 ## Open questions
 ```
 
-Put a technical requirement in "Constraints" only when the product needs it, such as "works offline". Put other technical decisions in the tickets.
-
 ## tickets/README.md
 
 ```

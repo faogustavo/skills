@@ -1,0 +1,3 @@
+interface:
+  display_name: "To spec"
+  short_description: "Write a product spec with user stories and scope"
