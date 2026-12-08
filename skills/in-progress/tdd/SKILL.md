@@ -4,6 +4,7 @@ description: Build or fix code test-first with a red-green-refactor loop, at the
 license: MIT
 metadata:
   internal: "true"
+  uses: "do-debug"
 ---
 
 # Test-driven development
@@ -75,7 +76,7 @@ Read [references/good-tests.md](references/good-tests.md) when you write or chan
 6. If the test cannot compile because the code does not exist, add an empty stub. Run the test again. The stub must fail the assertion.
 7. If the test passes at once, it tests behavior that exists. Change the test.
 
-For a bug, write a test that reproduces the bug before you change the code. When the cause is unknown or the fix touches more than one unit, send a subagent, if available. Give it the bug report, the seam, and the focused command. Do not give it your planned fix. It writes the failing test. Then you run the test and see red.
+For a bug, write a test that reproduces the bug before you change the code. Load the `do-debug` skill, if available, when the cause of the bug is unknown. When the cause is still unknown or the fix touches more than one unit, send a subagent, if available. Give it the bug report, the seam, and the focused command. Do not give it your planned fix. It writes the failing test. Then you run the test and see red.
 
 If you cannot run the test, write it. Record that it did not run. Give the user the exact command and the output that you need back. Do not report a red or a green that you did not see.
 
