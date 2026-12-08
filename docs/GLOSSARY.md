@@ -6,6 +6,8 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Agent**: the AI coding tool that loads and follows a skill, such as Claude Code, Codex, GitHub Copilot, Junie, Antigravity, or Gemini CLI. Not: harness, runtime, assistant.
 
+**Break check**: a step of the `tdd` skill. Remove or break the code, see the test fail, then restore the code and see it pass. It proves that a test can fail.
+
 **Bucket**: a folder directly under `skills/` that holds skills. The buckets are `engineering/`, `productivity/`, and `in-progress/`.
 
 **Check**: run the checker, or a command that tests a file against rules. Not: validate, verify, confirm.
@@ -20,6 +22,8 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Extends**: the relation between a companion and its parent. The companion requires the parent, and the parent loads the companion with the hook sentence of ADR 0003. Not: inherits, overrides.
 
+**Focused command**: the command that runs one test or one test file. The `tdd` skill uses it in each red, green, and refactor step.
+
 **Frontmatter**: the YAML block between the first two `---` lines of `SKILL.md`.
 
 **Hard dependency**: a skill that another skill needs to work. The skill lists it in `metadata.requires`.
@@ -32,18 +36,26 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Load**: an agent reads the body of a skill into its context. This occurs when a trigger matches the task, when the user types the skill name, or when another skill says ``Load the `<name>` skill.``. Not: invoke, activate, call, fire.
 
+**Mutation check**: a step of the `tdd` skill. List the realistic mutations of the changed code. Each mutation must make a test fail. You do it in thought, with no tool.
+
 **Promote**: move a skill from `in-progress/` to `engineering/` or `productivity/` and add it to the plugin manifest. The result is a promoted skill. Not: publish.
 
 **Reference file**: a file in the `references/` folder of a skill. An agent reads it only when `SKILL.md` tells it to.
 
 **Release**: increase `version` in `.claude-plugin/plugin.json` and add a `vX.Y.Z` tag. Plugin installs update only after a release.
 
+**Seam**: the public boundary where a test observes behavior, with no access to the internals. Not: test point, hook.
+
 **Skill**: a folder with a `SKILL.md` file and optional `references/`, `scripts/`, and `assets/` folders, as the Agent Skills specification defines.
+
+**Slice**: one behavior in the `tdd` loop: one test and the code for it. Not: cycle.
 
 **Soft dependency**: a skill that makes another skill better but is not necessary. The skill lists it in `metadata.uses`. The README dependency table shows it in the **Optional** column.
 
 **Stack**: a language, a framework, a platform, a standard, or a vendor and its tools. Examples: Kotlin, Ktor, mobile, OWASP, GitHub. Not: tech stack, ecosystem.
 
 **Stack skill**: a skill for a job that has no generic part. It names its stack in its description and in `compatibility`. It is not a companion.
+
+**Test level**: the scope of a test: unit, integration, or end-to-end. A unit test uses one process. An integration test uses local resources but no device. An end-to-end test uses the real app.
 
 **Trigger**: a phrase or situation in a description that makes an agent load the skill.
