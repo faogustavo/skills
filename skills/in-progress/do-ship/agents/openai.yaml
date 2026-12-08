@@ -1,0 +1,3 @@
+interface:
+  display_name: "Do ship"
+  short_description: "Review, check, and finish a feature branch with a PR"
