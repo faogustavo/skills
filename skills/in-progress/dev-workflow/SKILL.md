@@ -12,8 +12,6 @@ The skills `to-spike`, `to-spec`, `to-tickets`, `implement`, and `do-ship` keep 
 
 Do not stop the work because a setting is missing. Ask, record, and continue.
 
-Load each skill in your skill list that extends `dev-workflow` and matches the stack of the project.
-
 ## 1. Find the work folder
 
 Look for the setting in this order. Use the first one that you find:
@@ -73,14 +71,3 @@ Done when parallel work is on or off, and you know the worker limit.
 Read [references/layout.md](references/layout.md) when you create, read, or change a file in the work folder.
 
 Done when each file that you write has the format of the layout.
-
-## 4. Use the language of the project
-
-Search the project for a glossary and a folder of decision records, such as `GLOSSARY.md` and `docs/adr/`.
-
-- Read the glossary. Use its terms in each file that you write.
-- Read the titles of the decision records. Read each record that the work touches.
-- When the work conflicts with a decision record, tell the user. Do not change the record.
-- Do not create a glossary or a decision record.
-
-Done when you read the glossary and the records that the work touches, or you know that the project has none.

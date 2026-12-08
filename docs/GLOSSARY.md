@@ -66,7 +66,7 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Soft dependency**: a skill that makes another skill better but is not necessary. The skill lists it in `metadata.uses`. The README dependency table shows it in the **Optional** column.
 
-**Source line**: the `Source:` line of a spec or a ticket. It holds the URL or the ID of the item in an external tracker that the work comes from, or `none`. See ADR 0004.
+**Source line**: the `Source:` line of a spec. It holds the URL or the ID of the item in an external tracker that the work comes from, or `none`. See ADR 0004.
 
 **Spec**: the product document of a feature: goal, user stories, success criteria, scope, and constraints. It states what to build and why, not how. Not: PRD, design doc.
 

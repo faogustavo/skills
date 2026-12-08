@@ -22,18 +22,11 @@ The spec states what the project builds and why. It is a product document. It ho
 
 ## Local files first
 
-Version 1 tracks work only in local files. A tracker, such as GitHub Issues or Linear, is a vendor, so it is a stack under ADR 0003. Support for a tracker goes in a companion of `dev-workflow`. ADR 0003 allows one parent for each companion, and each dev cycle skill loads `dev-workflow`. Thus `dev-workflow` has the hook sentence, and a tracker companion loads in each skill of the cycle.
-
-A tracker companion obeys this contract:
-
-- It reads an item and its links, sets a status, adds a link, and adds a comment.
-- It changes only the fields that the step names. It keeps the other fields of the item.
-- When the tracker does not allow an operation, it fails closed for that write and tells the user.
-- It does not invent an ID, a label, an owner, or a priority.
+Version 1 tracks work only in local files. A tracker, such as GitHub Issues or Linear, is a vendor, so it is a stack under ADR 0003. Support for a tracker goes in a companion of `dev-workflow`. ADR 0003 allows one parent for each companion, and each dev cycle skill loads `dev-workflow`. Thus a tracker companion loads in each skill of the cycle. `dev-workflow` gets the hook sentence with its first companion.
 
 ## External work
 
-Work from a tracker, such as an issue that a product team wrote, always goes through `to-spec` first. `to-spec` maps the item to a spec, checks the claims of the item against the code, and grills only the gaps. Then `to-tickets` splits the spec. `implement` builds only from tickets. It finds the feature of an item by the `Source:` line of the spec or the ticket. This keeps one path for all work, and the spec stays the place where the team agrees on the scope.
+Work from a tracker, such as an issue that a product team wrote, always goes through `to-spec` first. `to-spec` maps the item to a spec, checks the claims of the item against the code, and grills only the gaps. Then `to-tickets` splits the spec. `implement` builds only from tickets. It finds the feature of an item by the `Source:` line of the spec. This keeps one path for all work, and the spec stays the place where the team agrees on the scope.
 
 ## Considered options
 

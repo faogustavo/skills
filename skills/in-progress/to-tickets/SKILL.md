@@ -46,7 +46,6 @@ Obey these rules:
 - Set `Blocked by:` only for a real dependency. Each blocker that you remove allows more parallel work.
 - Make sure that the blockers have no cycle.
 - List the files that the ticket will probably change.
-- Set `Door: one-way` when a revert of the ticket does not undo its change. Examples: a data migration, a removed public interface, or a sent message.
 
 Each user story is in one or more tickets. Each ticket names its user story in "Behavior".
 
@@ -59,7 +58,7 @@ Done when the tickets cover each user story, obey each rule, and each decision h
 
 ## 4. Get approval
 
-Before you write the files, show the user the list. For each ticket, give the number, the title, the blockers, the test level, the door, and the behavior in one line. Also show the shared decisions.
+Before you write the files, show the user the list. For each ticket, give the number, the title, the blockers, the test level, and the behavior in one line. Also show the shared decisions.
 
 Wait for the answer. Change the list with the answers of the user.
 
@@ -67,7 +66,7 @@ Done when the user approves the list.
 
 ## 5. Write the files
 
-Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`. Set `Source:` only for a ticket that maps to a child item of the external work. Otherwise, write `none`.
+Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
 
 Tell the user that the next step is `implement` with the tickets folder.
 

@@ -18,13 +18,12 @@ Only the main agent writes the ticket files. A worker reports to the main agent 
 ## 1. Prepare the run
 
 1. Read `spec.md`, `tickets/README.md`, and the tickets of the run. The run is the ticket that the user names, or each ticket that is not `done`.
-   - When the user names or pastes an external item, get its URL or its ID. Search the `Source:` lines in the work folder for it. Use the feature or the ticket that has it.
+   - When the user names or pastes an external item, get its URL or its ID. Search the `Source:` lines in the work folder for it. Use the feature that has it.
    - When no feature has the item, or the feature has no tickets, tell the user the next step: `to-spec` or `to-tickets`. Then stop.
 2. Run `git status`. When the working tree has changes that are not part of the run, ask the user what to do with them.
 3. When you are in a linked worktree, stay in it. When the current branch is the default branch, create a feature branch. Use the branch naming rule of the project, if it has one.
 4. Ask the user one question about commits. Propose this rule: commit each ticket after its review passes, and ask no more in this run. A yes covers each commit of this run in this session. After a no, ask before each commit.
 5. When the run has two or more tickets, do step 2 of `dev-workflow` to get the parallel setting and the worker limit.
-6. Run the unit suite one time on the feature branch. Use the command in `tickets/README.md`. Record each failure as a failure from before the run. When the command is `none`, record that the run has no baseline.
 
 A ticket with the status `in-progress` comes from an earlier session. Run `git worktree list` and `git branch` to find its worktree or its branch.
 
@@ -32,7 +31,7 @@ A ticket with the status `in-progress` comes from an earlier session. Run `git w
 - When a worktree of the ticket exists, continue the ticket in that worktree.
 - Otherwise, read its changes in the main working tree, and finish it before you start another ticket there.
 
-Done when you are on a feature branch, you have the answer about commits, you know if the run is parallel, and you have the baseline run.
+Done when you are on a feature branch, you have the answer about commits, and you know if the run is parallel.
 
 ## 2. Pick the next tickets
 
@@ -49,23 +48,20 @@ Done when you have the next tickets, or no ticket is ready.
 
 ## 3. Build the ticket
 
-1. When the ticket has `Door: one-way`, ask the user before you start it. Ask even after a yes about commits.
-2. Set the status of the ticket to `in-progress`.
-3. Load the `tdd` skill to build the behavior of the ticket. Use its acceptance criteria as the behaviors, and its test level.
-4. Obey the shared decisions in `tickets/README.md` and the technical notes of the ticket.
-5. When the code needs a file that is not on the `Files:` line, add the file to the line.
+1. Set the status of the ticket to `in-progress`.
+2. Load the `tdd` skill to build the behavior of the ticket. Use its acceptance criteria as the behaviors, and its test level. Use the commands in `tickets/README.md` as the commands of the brief.
+3. Obey the shared decisions in `tickets/README.md` and the technical notes of the ticket.
+4. When the code needs a file that is not on the `Files:` line, add the file to the line.
 
 When the ticket shows a gap in the spec, or a shared decision that does not work, stop the ticket. Set it to `blocked` with the reason, and tell the user. Do not change the spec or a shared decision without the user.
 
 In a parallel run, each ticket goes to its own worker:
 
 - The worker is a subagent in its own git worktree, on the branch `ticket/<NN-slug>` from the feature branch.
-- Give it the path of `tickets/README.md`, the path of the ticket, and the instruction to use the `tdd` skill. When you know the path of the `tdd` skill file, give that path too.
+- Give it the path of `tickets/README.md`, the path of the ticket, and the instruction to use the `tdd` skill. Give it the commands in `tickets/README.md` as the commands of its brief.
 - Tell it these limits: it does not commit, it does not edit a ticket file, and it does not start a subagent.
 - Tell it to report the files that it changed, its test runs, and each file that is not on the `Files:` line.
 - Tell it to stop and report when it needs a decision from the user. Then set the ticket to `blocked` and ask the user.
-
-When a worker reports, read the diff in its worktree. Run the focused command of the ticket yourself. Do not trust the report alone.
 
 When a worker reports a new file, add it to the `Files:` line. When a running ticket lists the same file, stop the worker. Set the ticket to `open`, and keep its branch. After the other ticket is `done`, continue the ticket from its kept branch in a new worktree.
 
@@ -104,7 +100,7 @@ In a parallel run:
 1. In the worktree, stage by path each code and test file that the worker changed. Commit.
 2. Merge the branch of the worktree into the feature branch with `git merge --no-ff`. The merge commit shows a later session that the merge is done.
 3. When the merge has a conflict, solve it only when the solution needs no choice about behavior. An example is two new imports. Otherwise, stop the merge with `git merge --abort`. Set the ticket to `open`, and keep its branch. Build the ticket again later in the main working tree, with no other ticket at the same time.
-4. After a merge with no open conflict, run the focused command of the ticket and the unit suite on the feature branch. A failure from before the run does not count.
+4. After a merge with no open conflict, run the focused command of the ticket and the unit suite on the feature branch. To find the cause of a failure, run the failing test on the feature branch before the merge. If it also fails there, record it as "not caused by this merge".
 5. When a test fails because of the merge, fix it with the `tdd` skill on the feature branch. When the fix needs a choice about behavior, set the ticket to `blocked` and tell the user.
 6. When the tests pass, remove the worktree. Set the ticket to `done`, check its boxes, and commit the ticket file on the feature branch.
 
@@ -122,7 +118,6 @@ Give the user a report:
 - Each ticket that is `blocked`, with the reason.
 - The review notes that need a decision from the user.
 - The test runs from the `tdd` reports.
-- The failures from before the run, from the baseline run in step 1.
 
 When each ticket of the feature is `done`, tell the user that the next step is `do-ship`.
 
