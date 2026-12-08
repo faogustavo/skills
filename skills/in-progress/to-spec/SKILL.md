@@ -1,6 +1,6 @@
 ---
 name: to-spec
-description: Write a product spec for a feature, with a goal, user stories, success criteria, scope, and constraints. Use when the user wants to turn an idea, a conversation, or a finished spike into a spec. Also use when the user says "write a spec", "to spec", or "spec this out". Not for technical design, which goes in the tickets.
+description: Write a product spec for a feature, with a goal, user stories, success criteria, scope, and constraints. Use when the user wants to turn an idea, a conversation, a finished spike, or an issue from a tracker into a spec. Also use when the user says "write a spec", "to spec", or "spec this out". Not for technical design, which goes in the tickets.
 license: MIT
 metadata:
   internal: "true"
@@ -19,11 +19,12 @@ Read these sources:
 
 - The conversation.
 - Each spike that the user names: its decisions and the answers of its questions.
+- Each external item that the user gives, such as a link, an ID, or pasted text from a tracker. Read it with a tool of your agent for that tracker, if available. Otherwise, ask the user to paste the text.
 - The code and the docs that the feature touches. Use them to keep the scope real.
 
 When the user names no spike, list the spike folders in the work folder. Read each spike whose goal matches the feature. When one of them is still open, tell the user. Ask whether the user wants to finish the spike first.
 
-When the feature already has a `spec.md`, read it. Edit that file in the next steps. Do not make a second spec.
+When the feature already has a `spec.md`, read it. Edit that file in the next steps. Do not make a second spec. To find the feature of an external item, search the `Source:` lines in the work folder.
 
 Done when you know what each source gives the spec.
 
@@ -31,7 +32,9 @@ Done when you know what each source gives the spec.
 
 List what the spec needs and the sources do not give. Examples: the users, the goal, the stopping point, and the scope.
 
-Load the `grill` skill to ask the user about each gap. Do not ask about a point that a spike or the conversation answers.
+For an external item, map its stories and its criteria to the sections of the spec. Check its claims against the code. Give the user each claim that the code does not support.
+
+Load the `grill` skill to ask the user about each gap. Do not ask about a point that a spike, an external item, or the conversation answers.
 
 When a gap needs research or a prototype, propose a spike. Do not guess.
 
@@ -50,7 +53,7 @@ Create `<work folder>/<feature-slug>/spec.md` with the format of `dev-workflow`.
 
 Write each criterion so that a person or a test can check it. "Fast" is not a criterion. "The list shows in less than 1 second" is a criterion.
 
-Link each spike in the `Spikes:` line. Add the path of the spec to the `Specs:` line of each spike.
+Link each spike in the `Spikes:` line. Add the path of the spec to the `Specs:` line of each spike. Write the URL or the ID of the external item in the `Source:` line.
 
 Done when `spec.md` has each section of the format.
 

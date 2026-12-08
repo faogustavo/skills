@@ -12,6 +12,8 @@ The skills `to-spike`, `to-spec`, `to-tickets`, `implement`, and `do-ship` keep 
 
 Do not stop the work because a setting is missing. Ask, record, and continue.
 
+Load each skill in your skill list that extends `dev-workflow` and matches the stack of the project.
+
 ## 1. Find the work folder
 
 Look for the setting in this order. Use the first one that you find:

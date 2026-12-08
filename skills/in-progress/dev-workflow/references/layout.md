@@ -82,6 +82,7 @@ The kind is research, prototype, measure, or decide. Only the user answers a dec
 # Spec: <title>
 
 Status: draft
+Source: none
 Spikes: <path of each spike, relative to the work folder, or none>
 
 ## Goal
@@ -126,6 +127,7 @@ Spec: ../spec.md
 # 01: <title>
 
 Status: open
+Source: none
 Blocked by: none
 Test level: unit
 Files: <paths that the ticket will probably change>
@@ -150,3 +152,11 @@ Files: <paths that the ticket will probably change>
 - Give a ticket three or fewer acceptance criteria.
 - The test level is unit, integration, or end-to-end.
 - `Files:` lets two parallel workers avoid the same files. Keep it current.
+
+## Source line
+
+A spec or a ticket can come from an item in an external tracker. Its `Source:` line holds the URL or the ID of that item. Otherwise, the value is `none`.
+
+- A spec from an external item always has a `Source:` value.
+- A ticket has its own `Source:` value only when it maps to a child item of the external work.
+- Do not invent a URL or an ID. Copy it from the item or from the user.

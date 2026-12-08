@@ -9,6 +9,7 @@ Write for a reviewer who did not read the spec. Keep each section short. Remove 
 
 <What changes for the user, and why, in two or three sentences.>
 Spec: <path of spec.md>
+Source: <the Source: value of the spec, or remove this line>
 
 ## Changes
 

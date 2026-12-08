@@ -66,6 +66,8 @@ Always add two sections, even when the template does not have them:
 - **Checks**: each check from step 3, with its result.
 - **One-way or two-way door**: state whether a revert of the merge undoes the change. A one-way door is a change that a revert does not undo, such as a data migration, a removed public interface, or a sent message. For a one-way door, state what makes the change safe.
 
+When the spec has a `Source:` value, link it in the body.
+
 Use the title rule of the project. When it has none, write the goal of the spec in one line.
 
 Done when the body has each section of the template, the checks, and the door section.

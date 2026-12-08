@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Build the tickets of a feature test-first, with a review and a commit for each ticket. Run one ticket or all open tickets, in parallel when the project allows it. Use after `to-tickets`, or when the user says "implement", "build the tickets", or "build ticket 03". Not for a small change with no ticket, which uses `tdd`.
+description: Build the tickets of a feature test-first, with a review and a commit for each ticket. Run one ticket or all open tickets, in parallel when the project allows it. Use after `to-tickets`, or when the user says "implement", "build the tickets", or "build ticket 03". Not for work with no spec and tickets, which starts with `to-spec`.
 license: MIT
 metadata:
   internal: "true"
@@ -18,6 +18,8 @@ Only the main agent writes the ticket files. A worker reports to the main agent 
 ## 1. Prepare the run
 
 1. Read `spec.md`, `tickets/README.md`, and the tickets of the run. The run is the ticket that the user names, or each ticket that is not `done`.
+   - When the user names an external item, search the `Source:` lines in the work folder. Use the feature or the ticket that has it.
+   - When no feature has the item, or the feature has no tickets, tell the user the next step: `to-spec` or `to-tickets`. Then stop.
 2. Run `git status`. When the working tree has changes that are not part of the run, ask the user what to do with them.
 3. When the current branch is the default branch, create a feature branch. Use the branch naming rule of the project, if it has one.
 4. Ask the user one question about commits. Propose this rule: commit each ticket after its review passes, and ask no more in this run. A yes covers each commit of this run in this session. After a no, ask before each commit.
