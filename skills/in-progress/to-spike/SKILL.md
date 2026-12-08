@@ -56,6 +56,7 @@ For a research, prototype, or measure question:
 - Run a question that builds the project in parallel only when the parallel setting is on. Otherwise, run these questions one at a time.
 - Give the subagent the path of the question file and the goal of the spike.
 - Tell the subagent to return the options, the evidence, and the trade-offs. Tell it not to decide.
+- Tell the subagent not to start a subagent.
 - Without subagents, answer the questions yourself, one at a time.
 
 For a prototype:

@@ -22,6 +22,8 @@ Keep these rules in each step:
 
 ## 1. Find the test commands
 
+When your brief or the `tickets/README.md` of a feature gives the commands, use them. Find only the missing commands.
+
 Read the build files, the CI configuration, and the docs of the project. Find the commands that the project uses. Do not assume a default command.
 
 Record these commands:

@@ -22,6 +22,11 @@ Each effort has its own folder. An effort is one spike or one feature.
 - Number the question files and the ticket files with two digits, in the order that you create them.
 - Do not rename or renumber a file after another file links to it.
 
+## Branches
+
+- A parallel worker builds a ticket on the branch `ticket/<NN-slug>`, such as `ticket/03-login-form`.
+- A prototype that needs the build of the project uses the branch `spike/<question-slug>`.
+
 ## Status values
 
 Each question, ticket, spike, and spec has a `Status:` line under its title.
@@ -109,6 +114,15 @@ Spikes: <path of each spike, relative to the work folder, or none>
 
 Spec: ../spec.md
 
+## Commands
+
+- Focused: <the command that runs one test or one test file>
+- Unit: <command, or none>
+- Integration: <command, or none>
+- End-to-end: <command, or none>
+- Build: <command, or none>
+- Lint: <command, or none>
+
 ## Order
 
 | Ticket | Blocked by |
@@ -129,6 +143,7 @@ Spec: ../spec.md
 Status: open
 Source: none
 Blocked by: none
+Door: two-way
 Test level: unit
 Files: <paths that the ticket will probably change>
 
@@ -151,6 +166,7 @@ Files: <paths that the ticket will probably change>
 
 - Give a ticket three or fewer acceptance criteria.
 - The test level is unit, integration, or end-to-end.
+- The door is `two-way` or `one-way`. A one-way ticket makes a change that a revert does not undo, such as a data migration.
 - `Files:` lets two parallel workers avoid the same files. Keep it current.
 
 ## Source line

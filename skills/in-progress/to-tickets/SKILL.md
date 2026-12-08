@@ -19,9 +19,11 @@ Read `spec.md` of the feature. When its status is not `approved`, tell the user 
 
 Read the code that the spec touches: the modules, the tests, and the conventions of the project.
 
+Find the commands of the project in its build files, its CI configuration, and its docs. Find the focused command and the commands for each test level, the build, and the lint. Write `none` for a command that the project does not have.
+
 When the feature already has a `tickets/` folder, read it. Add tickets only for the user stories that no ticket covers. Do not renumber a ticket.
 
-Done when you know each user story and the code that it touches.
+Done when you know each user story, the code that it touches, and the commands of the project.
 
 ## 2. Make the technical decisions
 
@@ -44,6 +46,7 @@ Obey these rules:
 - Set `Blocked by:` only for a real dependency. Each blocker that you remove allows more parallel work.
 - Make sure that the blockers have no cycle.
 - List the files that the ticket will probably change.
+- Set `Door: one-way` when a revert of the ticket does not undo its change. Examples: a data migration, a removed public interface, or a sent message.
 
 Each user story is in one or more tickets. Each ticket names its user story in "Behavior".
 
@@ -56,7 +59,7 @@ Done when the tickets cover each user story, obey each rule, and each decision h
 
 ## 4. Get approval
 
-Before you write the files, show the user the list. For each ticket, give the number, the title, the blockers, the test level, and the behavior in one line. Also show the shared decisions.
+Before you write the files, show the user the list. For each ticket, give the number, the title, the blockers, the test level, the door, and the behavior in one line. Also show the shared decisions.
 
 Wait for the answer. Change the list with the answers of the user.
 
@@ -64,7 +67,7 @@ Done when the user approves the list.
 
 ## 5. Write the files
 
-Write `tickets/README.md` with the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
+Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
 
 Tell the user that the next step is `implement` with the tickets folder.
 
