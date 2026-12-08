@@ -27,16 +27,18 @@ Done when you know the base branch, the working tree is clean, and you have the 
 
 Load the `do-code-review` skill to review the whole branch from the merge base with the base branch. Give it `spec.md` and `tickets/README.md` as the spec.
 
+When the branch has one ticket, and the ticket is `done`, its review passed. Skip this step, and say so in the report.
+
 Each ticket had its own review. This review looks for problems that cross tickets. Examples: duplicate code, two names for one thing, or a shared decision that two tickets used in different ways.
 
 Then do the fix loop:
 
 1. Fix each Critical finding and each required finding. For a wrong behavior, write a failing test first, then the fix.
 2. Commit the fixes with the answer from step 1. Stage the files by path.
-3. Review the fixes again with `do-code-review`.
+3. Review the fixes with the re-review of `do-code-review`. Give it the findings and the diff of the fixes.
 4. Stop after 3 rounds. Give each open finding to the user. Ask whether to ship with it.
 
-Done when the verdict is "Approve", or the user accepts each open finding.
+Done when the verdict is "Approve", the user accepts each open finding, or you skipped the review for a branch with one ticket.
 
 ## 3. Run each check
 
@@ -64,7 +66,7 @@ Search the repo for a file that holds a pull request template.
 Always add two sections, even when the template does not have them:
 
 - **Checks**: each check from step 3, with its result.
-- **One-way or two-way door**: state whether a revert of the merge undoes the change. A one-way door is a change that a revert does not undo, such as a data migration, a removed public interface, or a sent message. For a one-way door, state what makes the change safe.
+- **One-way or two-way door**: state whether a revert of the merge undoes the change. A one-way door is a change that a revert does not undo, such as a data migration, a removed public interface, or a sent message. For a one-way door, state what makes the change safe. When a ticket has `Door: one-way`, the change is a one-way door.
 
 When the spec has a `Source:` value, link it in the body.
 

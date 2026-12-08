@@ -53,7 +53,7 @@ Create `<work folder>/<feature-slug>/spec.md` with the format of `dev-workflow`.
 
 Write each criterion so that a person or a test can check it. "Fast" is not a criterion. "The list shows in less than 1 second" is a criterion.
 
-Link each spike in the `Spikes:` line. Add the path of the spec to the `Specs:` line of each spike. Write the URL or the ID of the external item in the `Source:` line.
+Link each spike in the `Spikes:` line. Add the path of the spec to the `Specs:` line of each spike. Write the URL or the ID of the external item in the `Source:` line. When pasted text has no URL or ID, ask the user for one. When the user has none, write `none`.
 
 Done when `spec.md` has each section of the format.
 

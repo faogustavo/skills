@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Build or fix code test-first with a red-green-refactor loop, at the fastest test level that proves the behavior. Use when you implement logic, fix a bug, or change behavior, even when the request does not mention tests. Also use when the user says TDD, red-green-refactor, failing test, or regression test.
+description: Build or fix code test-first with a red-green-refactor loop, at the fastest test level that proves the behavior. Use when you implement logic, fix a bug, or change behavior, even when the request does not mention tests. Also use when the user says TDD, red-green-refactor, failing test, or regression test. Not for a bug with an unknown cause, which starts with `do-debug`.
 license: MIT
 metadata:
   internal: "true"

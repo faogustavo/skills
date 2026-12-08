@@ -67,7 +67,7 @@ Done when the user approves the list.
 
 ## 5. Write the files
 
-Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
+Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`. Set `Source:` only for a ticket that maps to a child item of the external work. Otherwise, write `none`.
 
 Tell the user that the next step is `implement` with the tickets folder.
 

@@ -248,3 +248,17 @@ Give "Approve" only when these conditions are true:
 - The tests pass, and the build passes.
 
 Done when the report names the commit and ends with a verdict, and each finding has a label and evidence.
+
+## Re-review the fixes
+
+Use this section instead of steps 1 to 9 when you get an earlier review and the fixes for its findings.
+
+1. Get the earlier findings and the diff of the fixes. For a fixed point, diff from the commit of the earlier review.
+2. For each earlier finding, read the code that it names. Mark the finding `addressed` or `not addressed`, with evidence.
+3. Review only the diff of the fixes, along the axes of step 6. Report a new finding only when the fix diff causes it.
+4. Do not review code outside the fix diff again. When you see a problem there, list it as FYI.
+5. Run the tests and the build.
+
+Report each earlier finding with its mark, then the new findings, then the verdict. Give "Approve" only with the conditions of step 9.
+
+Done when each earlier finding has a mark, and the report ends with a verdict.
