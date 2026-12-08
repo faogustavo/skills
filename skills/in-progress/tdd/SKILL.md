@@ -99,7 +99,12 @@ Do not add behavior. Run the focused command after each change. For an end-to-en
 
 When a test is red, do not refactor. Note the refactor, and do it after green.
 
-Done when the code is clean and the tests are still green.
+Then do the slice check:
+
+- Run the lint and the typecheck of the project, if it has them.
+- Read the diff of the slice. Remove debug code, stray edits, and changes that the task does not need.
+
+Done when the code is clean, the slice check passes, and the tests are still green.
 
 ## 7. Repeat
 

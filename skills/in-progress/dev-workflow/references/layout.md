@@ -1,0 +1,154 @@
+# Layout of the work folder
+
+Read this file when you create, read, or change a file in the work folder.
+
+## Folders
+
+Each effort has its own folder. An effort is one spike or one feature.
+
+```
+<work folder>/
+  <spike-slug>/
+    spike.md
+    questions/01-<slug>.md
+    prototypes/<question-slug>/
+  <feature-slug>/
+    spec.md
+    tickets/README.md
+    tickets/01-<slug>.md
+```
+
+- Write each slug in lowercase letters, digits, and hyphens.
+- Number the question files and the ticket files with two digits, in the order that you create them.
+- Do not rename or renumber a file after another file links to it.
+
+## Status values
+
+Each question, ticket, spike, and spec has a `Status:` line under its title.
+
+| File | Values |
+| --- | --- |
+| Question, ticket | open, in-progress, done, blocked |
+| Spike | open, done |
+| Spec | draft, approved, done |
+
+Only the agent that works on a file changes its status. Set a spec to `approved` only after the user approves it. When you set `blocked`, add the reason on the next line.
+
+## spike.md
+
+```
+# Spike: <title>
+
+Status: open
+Goal: <the gap that blocks a spec, in one sentence>
+Specs: <path of each spec that uses this spike, relative to the work folder, or none>
+
+## Questions
+
+- [01-<slug>](questions/01-<slug>.md): <the question in one line>
+
+## Decisions
+
+- <the decision>. Question: 01. Evidence: <one line or a link>
+
+## Out of scope
+
+- <a gap that this spike does not answer, and the reason>
+```
+
+## Question file
+
+```
+# <the question>
+
+Status: open
+Kind: research
+Blocked by: none
+
+## Context
+
+<why the spec needs the answer>
+
+## Answer
+
+<the options, with evidence and trade-offs for each option>
+```
+
+The kind is research, prototype, measure, or decide. Only the user answers a decide question. For the other kinds, give the options and do not decide. `Blocked by:` is `none`, or the numbers of other questions, such as `02, 03`.
+
+## spec.md
+
+```
+# Spec: <title>
+
+Status: draft
+Spikes: <path of each spike, relative to the work folder, or none>
+
+## Goal
+
+## User stories
+
+- As a <role>, I want <capability>, so that <benefit>.
+
+## Success criteria
+
+## In scope
+
+## Out of scope
+
+## Constraints
+
+## Open questions
+```
+
+Put a technical requirement in "Constraints" only when the product needs it, such as "works offline". Put other technical decisions in the tickets.
+
+## tickets/README.md
+
+```
+# Tickets: <feature>
+
+Spec: ../spec.md
+
+## Order
+
+| Ticket | Blocked by |
+| --- | --- |
+| [01-<slug>](01-<slug>.md) | none |
+| [02-<slug>](02-<slug>.md) | 01 |
+
+## Shared decisions
+
+- <a technical decision that two or more tickets use>. Tickets: 01, 03
+```
+
+## Ticket file
+
+```
+# 01: <title>
+
+Status: open
+Blocked by: none
+Test level: unit
+Files: <paths that the ticket will probably change>
+
+## Behavior
+
+<what the user or the caller sees when the ticket is done>
+
+## Acceptance criteria
+
+- [ ] <criterion>
+
+## Technical notes
+
+<decisions that only this ticket uses>
+
+## Review notes
+
+<minor findings from the review>
+```
+
+- Give a ticket three or fewer acceptance criteria.
+- The test level is unit, integration, or end-to-end.
+- `Files:` lets two parallel workers avoid the same files. Keep it current.
