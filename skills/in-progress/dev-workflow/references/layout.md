@@ -143,7 +143,6 @@ Spec: ../spec.md
 Status: open
 Blocked by: none
 Test level: unit
-Files: <paths that the ticket will probably change>
 
 ## Behavior
 
@@ -164,7 +163,6 @@ Files: <paths that the ticket will probably change>
 
 - Give a ticket three or fewer acceptance criteria.
 - The test level is unit, integration, or end-to-end.
-- `Files:` lets two parallel workers avoid the same files. Keep it current.
 
 ## Source line
 

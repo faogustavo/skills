@@ -46,7 +46,11 @@ Obey these rules:
 - Choose the fastest test level that can show the behavior.
 - Set `Blocked by:` only for a real dependency. Each blocker that you remove allows more parallel work.
 - Make sure that the blockers have no cycle.
-- List the files that the ticket will probably change.
+- When two tickets will probably change the same file, make one block the other. A shared file is a real dependency.
+- Do not write a file path or a line number in a ticket or a shared decision, because it goes stale. Name the module or the behavior. These are the exceptions:
+  - The commands of the project.
+  - A link to a file in the work folder, such as a prototype patch.
+  - A snippet from a prototype that states a decision.
 
 Each user story is in one or more tickets. Each ticket names its user story in "Behavior".
 

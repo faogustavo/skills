@@ -38,7 +38,7 @@ Done when you are on a feature branch, the files of the feature are in a commit 
 A ticket is ready when its status is `open` and each of its blockers is `done`.
 
 - When the run is not parallel, take the first ready ticket in the order of `tickets/README.md`.
-- When the run is parallel, take ready tickets up to the worker limit. Do not run two tickets at the same time when their `Files:` lines share a file.
+- When the run is parallel, take ready tickets up to the worker limit.
 
 Start a ticket in the main working tree only when it has no code changes from another ticket. When a `blocked` ticket left changes, ask the user whether to stash them.
 
@@ -51,7 +51,6 @@ Done when you have the next tickets, or no ticket is ready.
 1. Set the status of the ticket to `in-progress`.
 2. Load the `tdd` skill to build the behavior of the ticket. Use its acceptance criteria as the behaviors, and its test level. Use the commands in `tickets/README.md` as the commands of the brief.
 3. Obey the shared decisions in `tickets/README.md` and the technical notes of the ticket.
-4. When the code needs a file that is not on the `Files:` line, add the file to the line.
 
 When the ticket shows a gap in the spec, or a shared decision that does not work, stop the ticket. Set it to `blocked` with the reason, and tell the user. Do not change the spec or a shared decision without the user.
 
@@ -60,10 +59,8 @@ In a parallel run, each ticket goes to its own worker:
 - The worker is a subagent in its own git worktree, on the branch `ticket/<NN-slug>` from the feature branch.
 - Give it the path of `tickets/README.md`, the path of the ticket, and the instruction to use the `tdd` skill. Give it the commands in `tickets/README.md` as the commands of its brief.
 - Tell it these limits: it does not commit, it does not edit a ticket file, and it does not start a subagent.
-- Tell it to report the files that it changed, its test runs, and each file that is not on the `Files:` line.
+- Tell it to report the files that it changed and its test runs.
 - Tell it to stop and report when it needs a decision from the user. Then set the ticket to `blocked` and ask the user.
-
-When a worker reports a new file, add it to the `Files:` line. When a running ticket lists the same file, stop the worker. Set the ticket to `open`, and keep its branch. After the other ticket is `done`, continue the ticket from its kept branch in a new worktree.
 
 Done when the tests of the ticket pass, or the ticket is `blocked`.
 
