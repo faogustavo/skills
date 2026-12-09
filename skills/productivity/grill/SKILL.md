@@ -32,7 +32,9 @@ Ask one question. Then wait for the answer:
 Recommended: <your decision and the reason>
 ```
 
-Write the question so that the answer "yes" accepts your decision. You can use the structured question tool of your agent, if it has one. The user must still be able to answer in their own words.
+Write the question so that the answer "yes" accepts your decision.
+
+Write each question, and the confirmation at the end, as text in your message. Do not use a structured question tool, even when your agent has one. Text lets the user discuss the question before the answer.
 
 ## Facts are yours, decisions are theirs
 
