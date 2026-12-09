@@ -23,18 +23,25 @@ Keep these rules in each step:
 
 ## 1. Find the test commands
 
-When your brief gives the commands, use them. Find only the missing commands.
+Find the commands in the documentation of the project. Read these sources in this order:
 
-Read the build files, the CI configuration, and the docs of the project. Find the commands that the project uses. Do not assume a default command.
+1. The instructions file of your agent, such as `AGENTS.md` or `CLAUDE.md`.
+2. The README and the contributing guide.
+3. The build files and the CI configuration.
+
+Check each command from the docs against the build files and the CI configuration. When two sources give different commands, use the command that CI runs, and tell the user.
+
+Do not assume a default command. Do not use a command from memory, from an earlier session, or from a copy in another file.
 
 Record these commands:
 
 - The focused command: the command that runs one test or one test file.
 - The command that runs the suite of each test level: unit, integration, and end-to-end.
+- Each check that the docs say to run before a commit, such as the lint, the type check, or a project gate.
 
 Load each skill in your skill list that extends `tdd` and matches the stack of the project.
 
-Done when you have the focused command and the command for each test level, or you recorded "none" for a level.
+Done when you have the focused command, the command for each test level or "none", and the checks before a commit.
 
 ## 2. Decide if a test is worth it
 
@@ -104,7 +111,7 @@ When a test is red, do not refactor. Note the refactor, and do it after green.
 
 Then do the slice check:
 
-- Run the lint and the typecheck of the project, if it has them.
+- Run the checks before a commit from step 1.
 - Read the diff of the slice. Remove debug code, stray edits, and changes that the task does not need.
 
 Done when the code is clean, the slice check passes, and the tests are still green.

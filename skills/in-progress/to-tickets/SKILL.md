@@ -19,11 +19,9 @@ Read `spec.md` of the feature. When its status is not `approved`, tell the user 
 
 Read the code that the spec touches: the modules, the tests, and the conventions of the project.
 
-Find the commands of the project in its build files, its CI configuration, and its docs. Find the focused command and the commands for each test level, the build, and the lint. Write `none` for a command that the project does not have.
-
 When the feature already has a `tickets/` folder, read it. Add tickets only for the user stories that no ticket covers. Do not renumber a ticket.
 
-Done when you know each user story, the code that it touches, and the commands of the project.
+Done when you know each user story and the code that it touches.
 
 ## 2. Make the technical decisions
 
@@ -71,7 +69,7 @@ Done when the user approves the list.
 
 ## 5. Write the files
 
-Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
+Write `tickets/README.md` with the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
 
 Do step 4 of `dev-workflow` to commit the `tickets/` folder.
 

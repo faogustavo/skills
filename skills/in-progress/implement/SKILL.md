@@ -49,7 +49,7 @@ Done when you have the next tickets, or no ticket is ready.
 ## 3. Build the ticket
 
 1. Set the status of the ticket to `in-progress`.
-2. Load the `tdd` skill to build the behavior of the ticket. Use its acceptance criteria as the behaviors, and its test level. Use the commands in `tickets/README.md` as the commands of the brief.
+2. Load the `tdd` skill to build the behavior of the ticket. Use its acceptance criteria as the behaviors, and its test level.
 3. Obey the shared decisions in `tickets/README.md` and the technical notes of the ticket.
 
 When the ticket shows a gap in the spec, or a shared decision that does not work, stop the ticket. Set it to `blocked` with the reason, and tell the user. Do not change the spec or a shared decision without the user.
@@ -57,7 +57,7 @@ When the ticket shows a gap in the spec, or a shared decision that does not work
 In a parallel run, each ticket goes to its own worker:
 
 - The worker is a subagent in its own git worktree, on the branch `ticket/<NN-slug>` from the feature branch.
-- Give it the path of `tickets/README.md`, the path of the ticket, and the instruction to use the `tdd` skill. Give it the commands in `tickets/README.md` as the commands of its brief.
+- Give it the path of `tickets/README.md`, the path of the ticket, and the instruction to use the `tdd` skill.
 - Tell it these limits: it does not commit, it does not edit a ticket file, and it does not start a subagent.
 - Tell it to report the files that it changed and its test runs.
 - Tell it to stop and report when it needs a decision from the user. Then set the ticket to `blocked` and ask the user.
@@ -97,7 +97,7 @@ In a parallel run:
 1. In the worktree, stage by path each code and test file that the worker changed. Commit.
 2. Merge the branch of the worktree into the feature branch with `git merge --no-ff`. The merge commit shows a later session that the merge is done.
 3. When the merge has a conflict, solve it only when the solution needs no choice about behavior. An example is two new imports. Otherwise, stop the merge with `git merge --abort`. Set the ticket to `open`, and keep its branch. Build the ticket again later in the main working tree, with no other ticket at the same time.
-4. After a merge with no open conflict, run the focused command of the ticket and the unit suite on the feature branch. To find the cause of a failure, run the failing test on the feature branch before the merge. If it also fails there, record it as "not caused by this merge".
+4. After a merge with no open conflict, run the focused command of the ticket and the unit suite on the feature branch. Use the commands from the test runs that the worker reported. To find the cause of a failure, run the failing test on the feature branch before the merge. If it also fails there, record it as "not caused by this merge".
 5. When a test fails because of the merge, fix it with the `tdd` skill on the feature branch. When the fix needs a choice about behavior, set the ticket to `blocked` and tell the user.
 6. When the tests pass, remove the worktree. Set the ticket to `done`, check its boxes, and commit the ticket file on the feature branch.
 

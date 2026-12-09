@@ -114,15 +114,6 @@ Spikes: <path of each spike, relative to the work folder, or none>
 
 Spec: ../spec.md
 
-## Commands
-
-- Focused: <the command that runs one test or one test file>
-- Unit: <command, or none>
-- Integration: <command, or none>
-- End-to-end: <command, or none>
-- Build: <command, or none>
-- Lint: <command, or none>
-
 ## Order
 
 | Ticket | Blocked by |
