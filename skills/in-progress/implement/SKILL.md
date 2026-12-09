@@ -20,9 +20,9 @@ Only the main agent writes the ticket files. A worker reports to the main agent 
 1. Read `spec.md`, `tickets/README.md`, and the tickets of the run. The run is the ticket that the user names, or each ticket that is not `done`.
    - When the user names or pastes an external item, get its URL or its ID. Search the `Source:` lines in the work folder for it. Use the feature that has it.
    - When no feature has the item, or the feature has no tickets, tell the user the next step: `to-spec` or `to-tickets`. Then stop.
-2. Run `git status`. When the working tree has changes that are not part of the run, ask the user what to do with them.
+2. Run `git status`. When the working tree has changes that are not part of the run, the spec, the tickets, or the spikes of the feature, ask the user what to do with them.
 3. When you are in a linked worktree, stay in it. When the current branch is the default branch, create a feature branch. Use the branch naming rule of the project, if it has one.
-4. Ask the user one question about commits. Propose this rule: commit each ticket after its review passes, and ask no more in this run. A yes covers each commit of this run in this session. After a no, ask before each commit.
+4. Do step 4 of `dev-workflow` to get the answer about commits. With it, commit each file of the spike, the spec, and the tickets that is not in a commit.
 5. When the run has two or more tickets, do step 2 of `dev-workflow` to get the parallel setting and the worker limit.
 
 A ticket with the status `in-progress` comes from an earlier session. Run `git worktree list` and `git branch` to find its worktree or its branch.
@@ -31,7 +31,7 @@ A ticket with the status `in-progress` comes from an earlier session. Run `git w
 - When a worktree of the ticket exists, continue the ticket in that worktree.
 - Otherwise, read its changes in the main working tree, and finish it before you start another ticket there.
 
-Done when you are on a feature branch, you have the answer about commits, and you know if the run is parallel.
+Done when you are on a feature branch, the files of the feature are in a commit or the user said no, and you know if the run is parallel.
 
 ## 2. Pick the next tickets
 
@@ -87,7 +87,7 @@ Done when the verdict is "Approve", or the ticket is `blocked`.
 
 ## 5. Commit the ticket
 
-Commit only after a yes in step 1. Otherwise, ask the user before each commit. Use the message rule of the project. When it has none, start the message with the number and the title of the ticket.
+Commit with the answer about commits from step 1. Use the message rule of the project. When it has none, start the message with the number and the title of the ticket.
 
 In the main working tree:
 

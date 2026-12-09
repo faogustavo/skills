@@ -64,6 +64,6 @@ Show the spec to the user. Wait for the answer.
 - When the user asks for changes, edit the spec and show it again.
 - When "Open questions" is not empty, answer each question with the user first. A question that needs research becomes a spike.
 
-Set the status to `approved` only after the user approves the spec. Tell the user that the next step is `to-tickets`.
+Set the status to `approved` only after the user approves the spec. Do step 4 of `dev-workflow` to commit `spec.md` and each `spike.md` whose `Specs:` line you changed. Tell the user that the next step is `to-tickets`.
 
 Done when the spec is `approved` and has no open question, or the user chose a spike.

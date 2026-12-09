@@ -12,6 +12,7 @@ Each effort has its own folder. An effort is one spike or one feature.
     spike.md
     questions/01-<slug>.md
     prototypes/<question-slug>/
+    prototypes/<question-slug>/<question-slug>.patch
   <feature-slug>/
     spec.md
     tickets/README.md
@@ -24,8 +25,7 @@ Each effort has its own folder. An effort is one spike or one feature.
 
 ## Branches
 
-- A parallel worker builds a ticket on the branch `ticket/<NN-slug>`, such as `ticket/03-login-form`.
-- A prototype that needs the build of the project uses the branch `spike/<question-slug>`.
+A parallel worker builds a ticket on the branch `ticket/<NN-slug>`, such as `ticket/03-login-form`.
 
 ## Status values
 

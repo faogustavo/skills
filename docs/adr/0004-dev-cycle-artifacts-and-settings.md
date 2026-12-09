@@ -28,6 +28,10 @@ Version 1 tracks work only in local files. A tracker, such as GitHub Issues or L
 
 Work from a tracker, such as an issue that a product team wrote, always goes through `to-spec` first. `to-spec` maps the item to a spec, checks the claims of the item against the code, and grills only the gaps. Then `to-tickets` splits the spec. `implement` builds only from tickets. It finds the feature of an item by the `Source:` line of the spec. This keeps one path for all work, and the spec stays the place where the team agrees on the scope.
 
+## Commits
+
+The cycle commits the work folder as it goes, on the current branch. The spike commits after each answer, and the spec and the tickets commit at approval. Thus the history shows how the plan changed, and a new session finds each file in a commit. `dev-workflow` owns the one commit question of each session, so a full cycle asks it one time. A prototype that needs the build of the project is kept as a patch in the spike folder, not as a branch.
+
 ## Considered options
 
 - **A setup skill that must run first**, as in mattpocock/skills. Dropped: most of its skills stop until setup runs. That is friction for a small project.
@@ -35,4 +39,5 @@ Work from a tracker, such as an issue that a product team wrote, always goes thr
 - **Agent memory only.** Dropped: only some agents have memory, and it belongs to one user, not to the project.
 - **One plan file with checkbox tasks**, as in obra/superpowers and addyosmani/agent-skills. Dropped: parallel workers would all edit one file.
 - **Implement directly from an external item**, as in mattpocock/skills. Dropped: the item skips the spec and the ticket split, so the scope check and the parallel-safe tickets are lost.
+- **Throwaway `spike/` branches for prototypes**, as in mattpocock/skills. Dropped: in a trial run, the branches ended empty or stacked in one worktree, and the patches in the spike folder held the evidence.
 - **Technical decisions in the spec**, as in all three upstream repos that have a spec. Dropped: the spec is for the product. Shared decisions in `tickets/README.md` keep the tickets consistent.

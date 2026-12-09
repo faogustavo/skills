@@ -40,6 +40,7 @@ Done when each user story has a way to build it.
 Obey these rules:
 
 - Make the first ticket the thinnest path from end to end. The next tickets add to it.
+- Do not cut a ticket whose code a later ticket removes.
 - Split a ticket that changes more than 5 files.
 - Give each ticket three or fewer acceptance criteria. Write each criterion so that a test can check it.
 - Choose the fastest test level that can show the behavior.
@@ -67,6 +68,8 @@ Done when the user approves the list.
 ## 5. Write the files
 
 Write `tickets/README.md` with the commands, the order, the blockers, and the shared decisions. Write one file for each ticket, with each section of the format. Set each status to `open`.
+
+Do step 4 of `dev-workflow` to commit the `tickets/` folder.
 
 Tell the user that the next step is `implement` with the tickets folder.
 

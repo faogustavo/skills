@@ -62,8 +62,10 @@ For a research, prototype, or measure question:
 For a prototype:
 
 - When the prototype runs alone, put it in `<spike folder>/prototypes/<question-slug>/`.
-- When the prototype needs the build of the project, use a git worktree on a `spike/<question-slug>` branch. Remove the worktree after you record the answer. Keep the branch.
-- Do not merge a prototype. Write its path or its branch in the answer.
+- When the prototype needs the build of the project, use a git worktree with no branch: `git worktree add --detach <path> <base>`.
+- When the prototype needs another prototype, apply the patch of that prototype first.
+- Before you remove the worktree, save its diff with the new files: `git -C <path> add -N . && git -C <path> diff > <spike folder>/prototypes/<question-slug>/<question-slug>.patch`.
+- Do not merge a prototype. Write the path of its folder or its patch in the answer.
 
 For a decide question, ask the user. Give the options and the evidence from the questions that it needs. Record the choice and the reason.
 
@@ -73,6 +75,7 @@ After each answer:
 2. For a decide question, add a line to "Decisions" in `spike.md`, with the evidence.
 3. When the answer shows a new gap, add a question file.
 4. When the answer makes another question unnecessary, set that question to `done` and write the reason.
+5. Do step 4 of `dev-workflow` to commit the question files, `spike.md`, and the prototype folder.
 
 When a question cannot get an answer, set it to `blocked` and write the reason. Examples: it needs access that you do not have, or a person outside the session.
 
@@ -85,7 +88,7 @@ Done when each question is `done` or `blocked`, or you stopped and named the nex
 When no question is `open` or `in-progress`:
 
 1. Give the user each `blocked` question. Ask whether the spec can start without its answer.
-2. Set the status of the spike to `done`.
+2. Set the status of the spike to `done`. Commit `spike.md` with step 4 of `dev-workflow`.
 3. Give the user the decisions and the main facts that the answers found.
 4. Tell the user that the next step is `to-spec` with this spike.
 

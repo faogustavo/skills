@@ -71,3 +71,23 @@ Done when parallel work is on or off, and you know the worker limit.
 Read [references/layout.md](references/layout.md) when you create, read, or change a file in the work folder.
 
 Done when each file that you write has the format of the layout.
+
+## 4. Commit the work folder
+
+Do this step only when a skill asks for it.
+
+When git ignores the work folder, do not commit. Continue the work.
+
+Get the answer about commits one time in each session:
+
+- When an earlier skill of this session got the answer, use it.
+- Otherwise, ask the user one question. Propose this rule: commit the files and the code of the dev cycle in this session, and ask no more.
+- After a no, ask before each commit.
+
+Then commit:
+
+- Commit on the current branch.
+- Stage by path only the files that the skill names. Do not stage other files.
+- Use the message rule of the project. When it has none, name the effort and the change, such as "spike: answer question 03".
+
+Done when the files are in a commit, or the user said no.

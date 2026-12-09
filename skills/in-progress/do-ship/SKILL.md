@@ -19,7 +19,7 @@ Load the `dev-workflow` skill to find the work folder and the file formats.
 2. Check that each ticket is `done`. When a ticket is not `done`, tell the user. Ask whether to ship without it.
 3. Run `git status`. When the working tree has changes, ask the user what to do with them.
 4. Find the base branch: the default branch, or the branch that the user names.
-5. Ask the user one question about commits. Propose this rule: commit the fixes and the status changes of this run, and ask no more. After a no, ask before each commit.
+5. Do step 4 of `dev-workflow` to get the answer about commits.
 
 Done when you know the base branch, the working tree is clean, and you have the answer about commits.
 
