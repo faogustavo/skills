@@ -32,7 +32,7 @@ jobs:
       - name: Installer discovers every promoted skill
         run: |
           shopt -s nullglob
-          promoted=(skills/engineering/*/SKILL.md skills/productivity/*/SKILL.md)
+          promoted=(skills/engineering/*/SKILL.md skills/productivity/*/SKILL.md skills/matt-shims/*/SKILL.md)
           if [ ${#promoted[@]} -eq 0 ]; then
             echo "No promoted skills yet; skipping."
             exit 0

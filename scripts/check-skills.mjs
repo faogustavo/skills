@@ -8,7 +8,10 @@ import { basename, dirname, join, relative } from "node:path";
 import { parseDocument } from "yaml";
 
 const root = new URL("..", import.meta.url).pathname;
-const PROMOTED = ["engineering", "productivity"];
+const PROMOTED = ["engineering", "productivity", "matt-shims"];
+// ADR 0005: buckets that ship as their own plugin entry in marketplace.json,
+// so `npx skills` shows them as a separate group. Not listed in plugin.json.
+const OWN_PLUGIN = ["matt-shims"];
 const IN_PROGRESS = "in-progress";
 const BUCKETS = [...PROMOTED, IN_PROGRESS];
 
@@ -144,6 +147,7 @@ for (const entry of readdirSync(skillsRoot, { withFileTypes: true })) {
 const seen = new Map();
 const skills = new Map(); // name -> { bucket, where, requires, uses, refs }
 const promoted = [];
+const ownPlugin = new Map(OWN_PLUGIN.map((b) => [b, []])); // bucket -> ["./<name>"]
 for (const bucket of BUCKETS) {
   const bucketDir = join(skillsRoot, bucket);
   if (!existsSync(bucketDir)) continue;
@@ -155,7 +159,8 @@ for (const bucket of BUCKETS) {
     if (seen.has(key)) fail(rel, `duplicate skill name, also at ${seen.get(key)} (install dirs are flat)`);
     seen.set(key, rel);
     if (info) skills.set(key, { ...info, bucket });
-    if (info?.name && bucket !== IN_PROGRESS) promoted.push(`./${rel}`);
+    if (info?.name && ownPlugin.has(bucket)) ownPlugin.get(bucket).push(`./${key}`);
+    else if (info?.name && bucket !== IN_PROGRESS) promoted.push(`./${rel}`);
   }
 }
 
@@ -276,6 +281,20 @@ const entry = (market.plugins ?? []).find((p) => p.source === "./");
 if (!entry) fail(marketPath, "no plugin entry with `source: \"./\"`");
 else if (entry.name !== plugin.name) fail(marketPath, `plugin entry name "${entry.name}" must equal plugin.json name "${plugin.name}"`);
 
+for (const [bucket, names] of ownPlugin) {
+  const source = `./skills/${bucket}`;
+  const e = (market.plugins ?? []).find((p) => p.source === source);
+  if (!e) {
+    fail(marketPath, `no plugin entry with \`source: "${source}"\``);
+    continue;
+  }
+  if (e.name !== bucket) fail(marketPath, `plugin entry for ${source} must be named "${bucket}"`);
+  if (e.version !== plugin.version) fail(marketPath, `plugin entry "${e.name}" version must equal plugin.json version ${plugin.version}`);
+  const have = [...(e.skills ?? [])].sort();
+  for (const n of names) if (!have.includes(n)) fail(marketPath, `plugin entry "${e.name}" \`skills\` is missing ${n}`);
+  for (const n of have) if (!names.includes(n)) fail(marketPath, `plugin entry "${e.name}" \`skills\` lists ${n}, which is not a promoted skill of ${bucket}/`);
+}
+
 // Report.
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (failures.length > 0) {
@@ -283,4 +302,5 @@ if (failures.length > 0) {
   console.error(`\n${failures.length} error(s). Quote any YAML value containing ": " or starting with an indicator character.`);
   process.exit(1);
 }
-console.log(`OK: ${seen.size} skill(s), ${promoted.length} promoted, template and manifests valid.`);
+const shipped = promoted.length + [...ownPlugin.values()].reduce((n, l) => n + l.length, 0);
+console.log(`OK: ${seen.size} skill(s), ${shipped} promoted, template and manifests valid.`);

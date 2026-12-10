@@ -12,6 +12,15 @@
       "description": "Gustavo Fao Valvassori's agent skills for day-to-day development",
       "category": "engineering",
       "keywords": ["skills", "agent-skills", "engineering", "productivity"]
+    },
+    {
+      "name": "matt-shims",
+      "source": "./skills/matt-shims",
+      "version": "0.1.0",
+      "description": "Shims that route the skill names that mattpocock/skills calls to the skills of faogustavo/skills. Install only with npx skills.",
+      "category": "engineering",
+      "keywords": ["skills", "agent-skills", "mattpocock", "shims"],
+      "skills": ["./code-review", "./grilling"]
     }
   ]
 }

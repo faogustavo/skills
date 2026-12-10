@@ -10,12 +10,68 @@ My personal agent skills for day-to-day development. Each skill follows the open
 | engineering | [`do-code-review`](./skills/engineering/do-code-review) | Reviews a code change for correctness, spec fit, readability, architecture, security, and performance, then gives a verdict. |
 | engineering | [`mobile-security-review`](./skills/engineering/mobile-security-review) | Companion of `do-code-review`. Adds Android and iOS security checks based on OWASP MASVS. |
 | engineering | [`motion-design`](./skills/engineering/motion-design) | Writes or reviews UI motion: whether a change moves, its timing, its choreography, and its reduced-motion result. |
+| engineering | [`tdd`](./skills/engineering/tdd) | Builds or fixes code test-first with a red-green-refactor loop, at the fastest test level that proves the behavior. |
 | productivity | [`grill`](./skills/productivity/grill) | Interviews you one question at a time to stress-test a plan, then confirms a shared restate. |
 | productivity | [`write-skill`](./skills/productivity/write-skill) | Writes, edits, or reviews an agent skill so agents load it at the right time and follow it. |
+| matt-shims | [`code-review`](./skills/matt-shims/code-review) | Shim. Routes the `code-review` calls of mattpocock/skills to `do-code-review`. |
+| matt-shims | [`grilling`](./skills/matt-shims/grilling) | Shim. Routes the `grilling` calls of mattpocock/skills to `grill`. |
 
 Each skill works in all languages and frameworks, unless it names its stack. A companion skill adds material for one stack, such as Kotlin or web security, to a generic skill (see [ADR 0003](./docs/adr/0003-generic-skills-and-companions.md)).
 
+`matt-shims/` holds shims for the workflow of mattpocock/skills (see [Workflow](#workflow-use-mattpocockskills)). `npx skills` shows them as a separate group, **Matt Shims**.
+
 `in-progress/` holds in-progress skills (drafts). Install routes do not offer them until they are promoted.
+
+## Workflow: use mattpocock/skills
+
+This repo has no spec, ticket, or implement skills. For that workflow, we use [mattpocock/skills](https://github.com/mattpocock/skills): `wayfinder`, `to-spec`, `to-tickets`, `implement`, and `implement-spec`. [ADR 0005](./docs/adr/0005-workflow-from-mattpocock-skills.md) gives the reasons.
+
+His chain loads other skills by name. This repo replaces three of them, because ours name no stack or fit our skills better:
+
+| His chain calls | You get | From |
+| --------------- | ------- | ---- |
+| `tdd` | our `tdd` | the **Faogustavo Skills** group |
+| `code-review` | our `do-code-review`, through the `code-review` shim | the **Matt Shims** group |
+| `grilling` | our `grill`, through the `grilling` shim | the **Matt Shims** group |
+
+> [!IMPORTANT]
+> This works only with `npx skills`. A plugin install gives each skill the prefix `<plugin>:`. Then a call for `code-review` gets the built-in command of the agent, and a call for `tdd` or `grilling` can get the wrong skill. Do not install his `tdd`, `code-review`, or `grilling`, because each name must exist only one time.
+
+To install the workflow, use the same agent and scope for both commands:
+
+```bash
+# 1. His workflow skills, without tdd, code-review, and grilling
+npx skills@latest add mattpocock/skills -g -a <agent> \
+  --skill wayfinder \
+  --skill to-spec \
+  --skill to-tickets \
+  --skill implement \
+  --skill implement-spec \
+  --skill research \
+  --skill domain-modeling \
+  --skill prototype \
+  --skill setup-matt-pocock-skills
+
+# 2. Our skills, with both groups
+npx skills@latest add faogustavo/skills -g -a <agent>
+```
+
+Then run `/setup-matt-pocock-skills` one time in each project. It sets the issue tracker that his skills use.
+
+To use our skills without his workflow, skip the **Matt Shims** group in the `npx skills` picker. A run with no picker, such as from an agent, installs all skills. In that case, name the skills:
+
+```bash
+npx skills@latest add faogustavo/skills -g -a <agent> \
+  --skill compose-motion \
+  --skill do-code-review \
+  --skill mobile-security-review \
+  --skill motion-design \
+  --skill tdd \
+  --skill grill \
+  --skill write-skill
+```
+
+**Open item:** his `prototype` skill builds web prototypes, such as an HTML demo file or `.tsx` routes. His `wayfinder` calls it. We keep his skill until it gives a project that is not a web project a web prototype. Then we write a `prototype` shim.
 
 ## Cross-dependencies
 
@@ -28,7 +84,9 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 <!-- deps:start -->
 | Skill | Requires (install these too) | Optional |
 | ----- | ---------------------------- | -------- |
+| `code-review` | `do-code-review` | none |
 | `compose-motion` | `motion-design` | none |
+| `grilling` | `grill` | none |
 | `mobile-security-review` | `do-code-review` | none |
 | `write-skill` | `grill` | none |
 <!-- deps:end -->
@@ -36,6 +94,8 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 ## Install
 
 Select **one** route for each agent. The plugin route and `npx skills` install the same skills. If you use both, you get each skill two times.
+
+The plugin routes do not install the shims, and they do not work with the workflow of mattpocock/skills. For that workflow, use `npx skills` (see [Workflow](#workflow-use-mattpocockskills)).
 
 ### Claude Code (plugin, updates itself)
 
@@ -87,6 +147,7 @@ To update, run `npx skills@latest update`. To get skills that were added after y
 ```bash
 gemini skills install https://github.com/faogustavo/skills.git --path skills/engineering
 gemini skills install https://github.com/faogustavo/skills.git --path skills/productivity
+gemini skills install https://github.com/faogustavo/skills.git --path skills/matt-shims  # only with the workflow of mattpocock/skills
 ```
 
 To update, run both commands again.
@@ -97,6 +158,7 @@ To update, run both commands again.
 skills/
   engineering/<name>/SKILL.md    promoted
   productivity/<name>/SKILL.md   promoted
+  matt-shims/<name>/SKILL.md     promoted shims, own plugin entry, npx skills only
   in-progress/<name>/SKILL.md    drafts, not offered by install routes
 template/                        copy this to start a new skill
 docs/adr/                        decisions about how skills are built

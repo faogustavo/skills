@@ -1,3 +1,0 @@
-interface:
-  display_name: "Debug"
-  short_description: "Find the root cause of a bug or a slowdown, then fix it test-first"

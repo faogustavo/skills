@@ -14,4 +14,4 @@ These records explain how the skills in this repo are built and shipped. Read th
 - [0001: Short, composable skills](./0001-short-composable-skills.md)
 - [0002: Plain English based on ASD-STE100](./0002-ste-based-plain-english.md)
 - [0003: Generic skills and companions](./0003-generic-skills-and-companions.md)
-- [0004: Dev cycle files and settings](./0004-dev-cycle-artifacts-and-settings.md)
+- [0005: Workflow skills come from mattpocock/skills](./0005-workflow-from-mattpocock-skills.md)

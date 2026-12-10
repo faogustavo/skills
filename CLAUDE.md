@@ -8,6 +8,7 @@ The decisions behind these rules are in `docs/adr/`. Read the related ADR before
 
 - `skills/engineering/`: promoted skills for code and engineering.
 - `skills/productivity/`: promoted skills for workflow and writing.
+- `skills/matt-shims/`: promoted shims for the skill names that mattpocock/skills calls. [ADR 0005](./docs/adr/0005-workflow-from-mattpocock-skills.md) gives the full decision. A shim only loads one skill of this repo. These shims ship as their own `matt-shims` entry in `marketplace.json`, not in `plugin.json`.
 - `skills/in-progress/`: drafts. Each skill here sets `metadata.internal: "true"`. This value hides the skill from `npx skills` and keeps it out of `plugin.json`.
 
 A skill is at `skills/<bucket>/<name>/SKILL.md`. Each name is unique across all buckets, because install folders are flat.
@@ -15,15 +16,15 @@ A skill is at `skills/<bucket>/<name>/SKILL.md`. Each name is unique across all 
 ## Add a skill
 
 1. Copy `template/` to `skills/in-progress/<name>/`.
-2. Set `name` to the folder name. If an agent has a built-in command with the same name, add a verb prefix. Examples: `do-code-review`, `to-spec`.
+2. Set `name` to the folder name. If an agent has a built-in command with the same name, add a verb prefix. Example: `do-code-review`. Exception: a shim in `matt-shims/` uses the exact name that the skill of mattpocock/skills calls.
 3. Write the `description`: what the skill does, then "Use when ..." with concrete triggers.
 4. Run `npm run check`.
 
 ## Promote a skill
 
-1. Move the folder to `engineering/` or `productivity/`.
+1. Move the folder to `engineering/`, `productivity/`, or `matt-shims/`.
 2. Remove `internal: "true"` from `metadata`.
-3. Add `./skills/<bucket>/<name>` to `skills` in `.claude-plugin/plugin.json`.
+3. Add `./skills/<bucket>/<name>` to `skills` in `.claude-plugin/plugin.json`. For a shim, add `./<name>` to `skills` of the `matt-shims` entry in `.claude-plugin/marketplace.json`.
 4. Add a row to the Skills table in `README.md`.
 5. Run `npm run check -- --write`. This command updates the cross-dependency table in `README.md`.
 6. Run `npm run check`.
@@ -121,7 +122,7 @@ Word rules:
 - After you edit `plugin.json` or `marketplace.json` in `.claude-plugin/`, run `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json --strict`.
 - The plugin check gives the warning `ICON_MISSING` until `.claude-plugin/icon.png` exists. Thus the plugin check passes `--strict` only after you add an icon.
 - To release:
-  1. Increase `version` in `.claude-plugin/plugin.json`. Use semver.
+  1. Increase `version` in `.claude-plugin/plugin.json` and in the `matt-shims` entry of `marketplace.json`. Use semver. The two values must be equal.
   2. Commit.
   3. Add the tag `vX.Y.Z`.
 - Plugin installs update only when the version changes. `npx skills update` uses the default branch.

@@ -8,7 +8,7 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Break check**: a step of the `tdd` skill. Remove or break the code, see the test fail, then restore the code and see it pass. It proves that a test can fail.
 
-**Bucket**: a folder directly under `skills/` that holds skills. The buckets are `engineering/`, `productivity/`, and `in-progress/`.
+**Bucket**: a folder directly under `skills/` that holds skills. The buckets are `engineering/`, `productivity/`, `matt-shims/`, and `in-progress/`.
 
 **Check**: run the checker, or a command that tests a file against rules. Not: validate, verify, confirm.
 
@@ -19,10 +19,6 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 **Core skill**: a skill that names no stack. It can have companions. Not: base skill.
 
 **Description**: the `description` value in the frontmatter. Before an agent loads a skill, it sees only the name and the description.
-
-**Dev workflow section**: the `## Dev workflow` section in `AGENTS.md` or `CLAUDE.md` of a project. It holds the work folder and the parallel setting. See ADR 0004.
-
-**Effort**: one spike or one feature. Each effort has its own folder in the work folder.
 
 **Extends**: the relation between a companion and its parent. The companion requires the parent, and the parent loads the companion with the hook sentence of ADR 0003. Not: inherits, overrides.
 
@@ -42,35 +38,27 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Mutation check**: a step of the `tdd` skill. List the realistic mutations of the changed code. Each mutation must make a test fail. You do it in thought, with no tool.
 
-**One-way door**: a change that you cannot revert after the merge, such as a data migration or a public API removal. A two-way door is a change that you can revert. Each pull request from `do-ship` states which kind it is.
-
-**Promote**: move a skill from `in-progress/` to `engineering/` or `productivity/` and add it to the plugin manifest. The result is a promoted skill. Not: publish.
-
-**Question**: one gap in a spike, in its own file. Its kind is research, prototype, measure, or decide. Only the user answers a decide question.
+**Promote**: move a skill from `in-progress/` to `engineering/`, `productivity/`, or `matt-shims/`, and add it to the plugin manifest. The result is a promoted skill. Not: publish.
 
 **Reference file**: a file in the `references/` folder of a skill. An agent reads it only when `SKILL.md` tells it to.
 
 **Re-review**: a section of the `do-code-review` skill. It marks each earlier finding `addressed` or `not addressed`, and reviews only the diff of the fixes.
 
-**Release**: increase `version` in `.claude-plugin/plugin.json` and add a `vX.Y.Z` tag. Plugin installs update only after a release.
+**Release**: increase `version` in `.claude-plugin/plugin.json` and in the `matt-shims` entry of `.claude-plugin/marketplace.json`, and add a `vX.Y.Z` tag. Plugin installs update only after a release.
 
 **Seam**: the public boundary where a test observes behavior, with no access to the internals. Not: test point, hook.
 
-**Shared decisions**: the technical decisions that two or more tickets use. They are in `tickets/README.md`.
+**Shim**: a skill that takes the exact name that a skill of mattpocock/skills calls, and only loads one skill of this repo. Shims are in `matt-shims/`. See ADR 0005. Not: alias, wrapper.
 
 **Skill**: a folder with a `SKILL.md` file and optional `references/`, `scripts/`, and `assets/` folders, as the Agent Skills specification defines.
 
 **Slice**: one behavior in the `tdd` loop: one test and the code for it. Not: cycle.
 
-**Slice check**: a step of the `tdd` skill after the refactor. Run the lint and the typecheck, and read the diff of the slice.
+**Slice check**: a step of the `tdd` skill after the refactor. Run the checks that the project docs require before a commit, and read the diff of the slice.
 
 **Soft dependency**: a skill that makes another skill better but is not necessary. The skill lists it in `metadata.uses`. The README dependency table shows it in the **Optional** column.
 
-**Source line**: the `Source:` line of a spec. It holds the URL or the ID of the item in an external tracker that the work comes from, or `none`. See ADR 0004.
-
 **Spec**: the product document of a feature: goal, user stories, success criteria, scope, and constraints. It states what to build and why, not how. Not: PRD, design doc.
-
-**Spike**: an effort that answers the open questions that block a spec. Its results go into one or more specs.
 
 **Stack**: a language, a framework, a platform, a standard, or a vendor and its tools. Examples: Kotlin, Ktor, mobile, OWASP, GitHub. Not: tech stack, ecosystem.
 
@@ -78,10 +66,4 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Test level**: the scope of a test: unit, integration, or end-to-end. A unit test uses one process. An integration test uses local resources but no device. An end-to-end test uses the real app.
 
-**Ticket**: one vertical slice of a feature, in its own file. It has a status, its blockers, its files, a test level, and three or fewer acceptance criteria. Not: issue.
-
 **Trigger**: a phrase or situation in a description that makes an agent load the skill.
-
-**Work folder**: the folder that holds the effort folders of a project. The `## Dev workflow` section sets it. The default is `.scratch/`.
-
-**Worker limit**: the largest number of subagents that run at the same time. It comes from the user's instructions. The default is 2.
