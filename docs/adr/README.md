@@ -15,3 +15,4 @@ These records explain how the skills in this repo are built and shipped. Read th
 - [0002: Plain English based on ASD-STE100](./0002-ste-based-plain-english.md)
 - [0003: Generic skills and companions](./0003-generic-skills-and-companions.md)
 - [0005: Workflow skills come from mattpocock/skills](./0005-workflow-from-mattpocock-skills.md)
+- [0006: Each release has a version, a tag, and a GitHub release](./0006-release-version-tag-github-release.md)

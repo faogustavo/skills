@@ -44,7 +44,7 @@ Each term below has one meaning in this repo. Use the term, not the words in its
 
 **Re-review**: a section of the `do-code-review` skill. It marks each earlier finding `addressed` or `not addressed`, and reviews only the diff of the fixes.
 
-**Release**: increase `version` in `.claude-plugin/plugin.json` and in the `matt-shims` entry of `.claude-plugin/marketplace.json`, and add a `vX.Y.Z` tag. Plugin installs update only after a release.
+**Release**: increase `version` in `.claude-plugin/plugin.json` and in the `matt-shims` entry of `.claude-plugin/marketplace.json`, add a `vX.Y.Z` tag, and create a GitHub release with a changelog. A hotfix is a release too. Plugin installs update only after a release.
 
 **Seam**: the public boundary where a test observes behavior, with no access to the internals. Not: test point, hook.
 

@@ -121,8 +121,10 @@ Word rules:
 - Run `npm run check` before each commit. CI also runs it. CI also checks that `npx skills` finds each promoted skill.
 - After you edit `plugin.json` or `marketplace.json` in `.claude-plugin/`, run `claude plugin validate .` and `claude plugin validate .claude-plugin/marketplace.json --strict`.
 - The plugin check gives the warning `ICON_MISSING` until `.claude-plugin/icon.png` exists. Thus the plugin check passes `--strict` only after you add an icon.
-- To release:
+- To release, a hotfix included, do these steps. [ADR 0006](./docs/adr/0006-release-version-tag-github-release.md) gives the full decision.
   1. Increase `version` in `.claude-plugin/plugin.json` and in the `matt-shims` entry of `marketplace.json`. Use semver. The two values must be equal.
   2. Commit.
-  3. Add the tag `vX.Y.Z`.
+  3. Add the tag `vX.Y.Z`. Push the commit and the tag.
+  4. Create a GitHub release for the tag, with a changelog. ADR 0006 gives the format.
+  A release is complete only when the version, the tag, and the GitHub release exist.
 - Plugin installs update only when the version changes. `npx skills update` uses the default branch.
