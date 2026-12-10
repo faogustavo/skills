@@ -88,7 +88,7 @@ npx skills@latest add faogustavo/skills --skill <skill> --skill <required-1> --s
 | `compose-motion` | `motion-design` | none |
 | `grilling` | `grill` | none |
 | `mobile-security-review` | `do-code-review` | none |
-| `write-skill` | `grill` | none |
+| `write-skill` | `grill` | `do-code-review` |
 <!-- deps:end -->
 
 ## Install

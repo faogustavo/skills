@@ -4,6 +4,7 @@ description: Write a new agent skill, or edit or review an existing skill. The s
 license: MIT
 metadata:
   requires: "grill"
+  uses: "do-code-review"
 ---
 
 # Write a skill
@@ -90,10 +91,17 @@ Run the checker of the repo, if it has one. Then check these points:
 3. Each linked file exists.
 4. The text obeys the rules in `references/plain-english.md`.
 
-Done when all checks pass.
+If you wrote or changed a script, review each one:
+
+1. Load the `do-code-review` skill, if available. Use the changed script files as the target.
+2. If it is not available, use another code review skill or command that you have.
+3. Fix each finding. If you keep a finding, tell the user the reason.
+4. If no review is possible, tell the user that the scripts have no review.
+
+Done when all checks pass and each changed script has a review.
 
 ## 7. Report
 
-Tell the user the files that you wrote, the final description, and the dependencies. Give one real prompt that must load the skill, so that the user can try it. In review mode, report the findings and the lines to remove.
+Tell the user the files that you wrote, the final description, and the dependencies. Give the review result of each changed script. Give one real prompt that must load the skill, so that the user can try it. In review mode, report the findings and the lines to remove.
 
-Done when the report has the files, the description, the dependencies, and one prompt.
+Done when the report has the files, the description, the dependencies, the script reviews, and one prompt.
