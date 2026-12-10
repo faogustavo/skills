@@ -16,7 +16,7 @@
     {
       "name": "matt-shims",
       "source": "./skills/matt-shims",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Shims that route the skill names that mattpocock/skills calls to the skills of faogustavo/skills. Install only with npx skills.",
       "category": "engineering",
       "keywords": ["skills", "agent-skills", "mattpocock", "shims"],
